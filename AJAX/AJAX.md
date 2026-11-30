@@ -1,5 +1,9 @@
 # AJAX
 
+[TOC]
+
+
+
 ## 一、AJAX简介
 
 **AJAX**全称**Asynchronous Javascript And XML**，也就是异步的js和XML。
