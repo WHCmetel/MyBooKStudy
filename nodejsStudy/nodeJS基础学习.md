@@ -249,11 +249,11 @@ fs最核心的操作就是文件内容的**写入**与**读取**，其余操作�
 
 #### 2.2.2 文件写入
 
-文件写入就是当**数据需要持久化保存**时使用。通俗来讲，就是在硬盘上创建文件保存**内存中的数据**。
+文件写入就是当**数据需要持久化保存**时使用。通俗来讲，就是在硬盘上**创建文件**保存**内存中的数据**。
 
 **异步写入文件内容**`fs.writeFile(file,data[,options],callback)`参数的含义
 
-+ **file**表示写入文件名，即为文件路径，如果写入的路径中没有同名文件，默认会创建一个文件；
++ **file**表示写入文件名，即为**文件路径**，如果写入的路径中没有同名文件，默认会创建一个文件；
 + **data**表示要写入的内容；
 + **callback**是回调函数，是文件写入执行完成后系统自动调用的函数，有回调函数说明该方法是异步的；
 + options可选参数，可不写，其默认值是**utf8**。
@@ -314,7 +314,7 @@ console.log('同步写入结束后');
 
 **write文件写入的操作是完全覆盖内容，也就是每次写文件，都会把之前的内容完全删除再重新写**。
 
-如果想要在原有的内容上追加内容，可使用方法`fs.appendFile()`,它的参数与使用基本跟wirte一样。
+如果想要在原有的内容上**追加内容**，可使用方法`fs.appendFile()`,它的参数与使用基本跟wirte一样。
 
 ```js
 var fs = require('fs');
@@ -347,7 +347,7 @@ fs.writeFile('./2.txt', '\r\n追加内容',{flag:'a'},err => {
 
 #### 2.2.4 文件流式(Stream)写入(重要)
 
-**流式写入又称为管道式写入**,其步骤之前不同：
+**流式写入又称为管道式写入**,其步骤与之前不同：
 
 1. 先**创建管道**与要写入文件建立连接，`fs.createWriteStream(path[,options])`，path为文件路径，options参数配置选项；
 2. 然后通过管道对象**执行写入方法**将内容写入文件，`wirte('写入内容')`
@@ -378,7 +378,7 @@ ws.close();
 4444444
 ```
 
-流式写入的好处是**高效**，遇到需要**频繁写入的文件**，使用流式就可以实现一次连接多次写入，大大节省的效率。之前的write方法相对与一次写入，写入完成就结束与文件的连接。
+流式写入的好处是**高效**，遇到需要**频繁写入的文件**，使用流式就可以实现一次连接多次写入，大大节省的效率。之前的write方法一次连接只写入一次，写入完成就结束与文件的连接。
 
 #### 2.2.5 文件读取
 
@@ -436,7 +436,7 @@ fs.readFile('../files/1.txt',  function (err, dataStr) {
 
 ![image-20250823231113742](./assets/image-20250823231113742.png)
 
-**同步读取文件**,`fs.readFileSync(path[,options])`,同步读取的内容会直接返回，因此需要一个变量进行接收
+**同步读取文件**,`fs.readFileSync(path[,options])`,同步读取的内容会直接返回，因此需要一个变量进行接收。
 
 ```js
 //导入fs模块，操作文件
@@ -466,7 +466,7 @@ fs.open('newfile_3.txt', 'w', function (err, file) {
 
 1. 先创建**读取的管道**，参数为文件的地址；
 2. 然后给管道对象**绑定data事件**，利用data事件的回调函数**分块**读取文件内容。简单来说就是每读取到**一块**文件的内容，就会调用一次回调函数，并将读取的内容传递给回调函数的形参`chunk`；
-3. 如果还有后续操作，可在**end事件**中编写，它是文件读取完成时调用其回调函数。
+3. 如果还有后续操作，可在**end事件**中编写，它是文件读取完成时调用的回调函数。
 
 ```js
 //导入fs模块，操作文件
@@ -582,7 +582,7 @@ fs.rm('./3.txt', err => {
 
 + **创建文件夹**：`mkdir(path[,options],callback)`，参数函数跟之前的一样，同步版本为`mkdirSync`；
 
-  默认该函数只能创建不存在的文件夹，如果有同名文件夹则会创建失败。
+  默认该函数**只能创建不存在的文件夹，如果有同名文件夹则会创建失败**。
 
   设置可选参数**recursive**表示是否递归创建父级目录，如果为true就表示递归创建，存在同名文件夹也会创建成功
 
@@ -606,7 +606,7 @@ fs.rm('./3.txt', err => {
   })
   ```
 
-+ **读取文件夹信息**:`readdir(path,callback)`,其回调函数有两个参数，第一个依然接收错误信息，第二个接受读取到的文件夹信息；
++ **读取文件夹信息**:`readdir(path,callback)`,其回调函数有两个参数，第一个依然接收错误信息，第二个接收读取到的文件夹信息；
 
   ```js
   const fs = require('fs');
@@ -931,9 +931,9 @@ fs.readFile(__dirname+'/files/1.txt', 'utf8', function (err, dataStr) {
 
 ### 2.* 综合案例：时钟案例
 
-需求：编写好一个完整的时钟网页index.html，使用fs模块将index.html文件拆分为index.css,index.js,index.html三个文件
+需求：编写好一个完整的时钟网页`index.html`，使用fs模块将`index.html`文件拆分为`index.css`,`index.js`,`index.html`三个文件
 
-原本的index.html文件内容如下：
+原本的`index.html`文件内容如下：
 
 ```html
 <!DOCTYPE html>
@@ -1011,7 +1011,7 @@ fs.readFile(__dirname+'/files/1.txt', 'utf8', function (err, dataStr) {
 </html>
 ```
 
-**拆分文件的js代码**（注意写入文件的路径是在clock文件夹中，如果没有该文件夹会写入失败，需要自己创建）
+**拆分文件的js代码**（注意写入文件的路径是在`clock文件夹`中，如果没有该文件夹会写入失败，需要自己创建）
 
 ```js
 //导入模块
@@ -1084,7 +1084,7 @@ function resolveHTML(htmlStr) {
 
 **http**(**Hypertext Transfer Protocol**)协议，译为**超文本传输协议**，其作用就是**对浏览器与服务器之间的通信进行约束**，http协议是互联网上应用最广泛的协议之一。
 
-**协议**的定义是双方必须共同遵从的一组约定，也是一种约束，在网络传输中的协议就是**规范传输内容**，也就是规范浏览器发送请求的**请求报文**与服务器响应请求的**响应报文**的内容。
+**协议**是双方必须共同遵从的一组约定，也是一种约束，在网络传输中的协议就是**规范传输内容**，也就是规范浏览器发送请求的**请求报文**与服务器响应请求的**响应报文**的内容。
 
 ![image-20250829215927552](./assets/image-20250829215927552.png)
 
@@ -1139,7 +1139,7 @@ GET请求与POST请求的区别:
 3. **安全性**。POST请求相对GET请求要安全些，因为GET请求会暴露参数在地址栏中；
 4. **大小不同**。GET请求有大小限制，一般为2K,而POST请求没有大小限制；
 
-**URL**全称**Uinform Resource Locator**,译为**统一资源定位符**，它就是用来定位服务器资源的位置的，也就是常说的服务器网址。
+**URL**全称**Uinform Resource Locator**,译为**统一资源定位符**，它就是用来定位服务器资源位置的，也就是常说的服务器网址。
 
 URL的**组成结构**以京东的为例
 
@@ -1247,7 +1247,7 @@ IP的32位数字只能标识4294967296台设备，但如今设备太多，它的
 
 局域网内的IP就是**局域网IP**。在局域网中各个设备都可用局域网IP进行相互通信，出了局域网后，局域网IP则不可用。也就是无法连接互联网(外网)。
 
-要连接互联网，国内的设备需先去联通移动电信公司办理业务，然后师傅上门拉一个网络光纤，然后连接一根线到路由器上，这时路由器就有一个外网IP例如180.91.213.151,该IP就被称为**广域网IP**或**公网IP**。所谓的共享IP就是共享公网IP。
+要连接互联网，国内的设备需先去联通移动电信公司办理业务，然后师傅上门拉一个网络光纤，然后连接一根线到路由器上，这时路由器就有一个外网IP例如`180.91.213.151`,该IP就被称为**广域网IP**或**公网IP**。所谓的共享IP就是共享公网IP。
 
 有了公网IP，内部的设备就可先发消息给路由器，然后路由器利用公网外网IP与对应的公网IP进行通信。
 
@@ -1269,7 +1269,7 @@ IP的分类
 
 ##### 2.4.1.4 域名、域名服务器、端口号 
 
-IP地址数字不好记，就考虑使用**域名**来给IP地址取别名。**localhost**就是127.0.0.1的别名。IP地址与域名是一一对应的。
+IP地址数字不好记，就考虑使用**域名**来给IP地址**取别名**。**localhost**就是127.0.0.1的别名。IP地址与域名是一一对应的。
 
 IP与域名内容专门存在一个服务器中，该服务器就是常说的**域名服务器（DNS）**。DNS就是提供IP地址与域名之间的转换服务的服务器。
 
@@ -1352,7 +1352,7 @@ http服务器注意要点：
 
 3. 服务器的代码进行了修改，必须重新启动一次服务器修改才能生效，后期可使用插件实现**热更新**；
 
-4. 端口被占用，是无法启动服务的，可以通过windows的**资源监视器**找到占用端口的程序，然后通过pid在任务管理器中关闭程序即可；
+4. 端口被占用，是无法启动服务的，可以通过windows的**资源监视器**找到占用端口的程序，然后通过`pid`在任务管理器中关闭程序即可；
 
    资源监视器的使用方法：
 
@@ -1360,7 +1360,7 @@ http服务器注意要点：
 
 5. http的默认端口为**80**，https的默认端口是**443**，如果是这两个端口启动服务器，发送请求可省略不写端口号。
 
-**完善服务器代码**，使用**request**、**response**两个参数，简写为req与res
+**完善服务器代码**，使用**request**、**response**两个参数，简写为req与res。
 
 在request回调函数中要想访问**客户端请求的数据**，可使用参数`req`，它是请求对象(对应请求报文)，包含客户端相关的属性与数据。
 
@@ -1495,7 +1495,7 @@ server.listen(9000, () => {
 
 ![image-20250831154955461](./assets/image-20250831154955461.png)
 
-**获取请求体的数据**,核心是绑定data与end事件
+**获取请求体的数据**,核心是绑定`data`与`end`事件
 
 ```js
 const http = require('http');
@@ -1729,7 +1729,7 @@ server.listen(80, () => {
 
 ![image-20250831180245057](./assets/image-20250831180245057.png)
 
-上述案例中有个问题就是**在js文件中直接编写html内容在response中没有代码提示与语法高亮**。优化方法就是使用fs模块读取html文件。
+上述案例中有个问题就是**在js文件中直接编写html内容,在response中没有代码提示与语法高亮**。优化方法就是使用fs模块读取html文件。
 
 将html内容单独写在一个table.html文件中。
 
@@ -1816,7 +1816,7 @@ server.listen(80, () => {
 
 ```
 
-**修改读取代码**，让路径决定读取的文件,之前是写死只读取table.html内容
+**修改读取代码**，让路径决定读取的文件,之前是写死所有请求都只读取`table.html`内容
 
 ```js
 const http = require("http")
@@ -1884,7 +1884,7 @@ server.listen(80, function () {
 
 ![image-20250815001641523](./assets/image-20250815001641523.png)
 
-**优化fpath路径的代码**，将资源路径的clock目录隐藏，并将/请求设置为index.html的请求
+**优化fpath路径的代码**，将资源路径的`clock目录`隐藏，并将`/`请求设置为`index.html`的请求
 
 ```js
 //导入后续需要使用的内置模块
@@ -1974,7 +1974,7 @@ vsCode的liveServer插件，打开的html文件也是一个静态web服务，它
 
 **完整的绝对路径**不会出错，但如果要移动服务器就需要修改代码，反之**简写的绝对路径**就是移动服务器方便，但拼接的协议必须正确。
 
-**相对路径**在发送请求时，需要与当前页面的URL路径进行拼接计算，得到完整的URL后再发送请求。
+**相对路径**在发送请求时，需要与**当前页面的URL路径**进行拼接计算，得到完整的URL后再发送请求。
 
 相对路径在练习阶段使用较多，但真正项目运行使用很少，因为相对路径不可靠。
 
@@ -5371,7 +5371,7 @@ module.exports = router;
 
 ##### 4.6.3.1 静态资源准备
 
-准备工作，要先准备两个静态页面，记账列表`list.html`，页面数据都是固定的，样式引入是**网页的bootstrap.css**
+准备工作，要先准备两个**静态页面**，记账列表`list.html`，页面数据都是固定的，样式引入是**网页的bootstrap.css**
 
 ```html
 <!DOCTYPE html>
@@ -5526,7 +5526,7 @@ module.exports = router;
 
 ![image-20250919174515216](./assets/image-20250919174515216.png)
 
-main中只写了日期时间选择器的js代码
+`main.js`中只写了日期时间选择器的js代码
 
 ```js
 $('#time').datepicker({
@@ -5647,7 +5647,7 @@ const id = shortid.generate();
 
 
 
-把本地的css与js的静态内容放入`public`公共目录中。
+把本地的css与js的静态文件内容放入`public`公共目录中。
 
 修改原本静态页面中的引入的**相对路径**修改为**绝对路径**。
 
@@ -7442,17 +7442,336 @@ module.exports = function (success, error) {
 
   ![image-20250923232241439](./assets/image-20250923232241439.png)
 
-图形化工具具体使用这里就不多说，学习数据库的内容都会学习的。
+**Robo3T**的简单使用流程：
 
-#### 4.9.5 记账本案例优化-数据库版（未完成）
+1. 安装，选择自己的安装路径即可
+2. 安装完成后启动，先点击`create`创建连接服务，填写连接服务的**名称**，然后**地址**与**端口**保存即可；
+3. 双击创建的服务，只要服务器启动就可连接成功；
+4. 连接成功后就可以看到所有的数据库，可以点击右键`create创建数据库`，也可以选中数据库右键`drop删除数据库`；
+5. 点击数据库就可进入数据库,点击`Collections`进入集合，然后就可以右键`create创建集合`，也可选中集合右键`drop删除集合`;
+6. 双击集合就可进入集合，可以看到所有文档，如果不好看可选择第二个teble模式查看；
+7. 要插入数据就**选中集合**右键`insert`输入数据就可插入，**选中数据**右键`update`就更新数据，**选中数据**右键`delete`就删除数据。
 
+其他的图形化工具具体使用这里就不多说,很简单，学习数据库的内容都会学习的。
 
+#### 4.9.5 记账本案例优化-数据库版
 
-### 4.10 接口
+使用之前**MongoDB数据库模块化的案例内容**，将`config文件夹`、`db文件夹`、`models文件夹`中的内容复制到记事本案例中。
 
-Express中的接口，其实就是**路由函数**。
+修改入口文件`www`，引入`db.js`文件，并调用`db函数`，让**数据库连接成功后才能执行服务器内容**。
 
-最简单的接口案例，服务器代码
+服务器如果启动失败，就去查看**mongoose包**是否安装完成，还有**mongod服务器**是否启动好。如果还有问题就看`config.js`配置是否正确。
+
+![image-20261130114205008](./assets/image-20261130114205008.png)
+
+创建模型文件`AccountModel.js`,原本的`BookModel.js`文件可以删除
+
+```js
+const mongoose = require("mongoose");
+
+//创建模型结构,根据之前的json数据进行创建，其中id使用mongodb自动生成的id
+let AccountSchema = new mongoose.Schema({
+  //标题，必填项
+  title: {
+    type: String,
+    required: true,
+  },
+  //时间
+  time: Date,
+  //类型 收入为1 支出为-1
+  type: {
+    type: Number,
+    default: -1,
+  },
+  //金额，必填项
+  account: {
+    type: Number,
+    required: true,
+  },
+  //备注
+  remarks: {
+    type: String,
+  },
+});
+//创建模型对象
+let AccountModel = mongoose.model("accounts", AccountSchema);
+
+//导出模型
+module.exports = AccountModel;
+```
+
+后面为了更简单的处理**日期数据**，使用moment包完成。使用流程如下：
+
+1. 安装moment包 `npm i moment`；
+
+2. 导入moment包，`const moment = require('moment')`
+
+3. 使用`moment函数`将日期字符串先转化为对象，然后使用`toDate方法`将转化的对象变为日期对象，
+
+   代码案例：`moment('2020-12-12').toDate()`;
+
+4. 如果要格式化时间。代码为`moment(new Date()).format('YYYY-MM-DD')`。
+
+修改`index.js`文件,操作数据库，修改原本`lowdb`的内容为`mongodb数据库`的操作。先导入模型文件`AccountModel.js`。
+
+```js
+var express = require("express");
+var router = express.Router();
+
+//导入model文件
+const AccountModel = require("../models/AccountModel");
+//导入moment包
+const moment = require("moment");
+
+//记账本的列表
+router.get("/account", function (req, res, next) {
+  //数据库查询数据，使用插入时间进行排序
+  AccountModel.find()
+    .sort({
+      time: -1,
+    })
+    .exec((err, data) => {
+      if (err) {
+        res.status(500).send("查询失败");
+        return;
+      }
+      // console.log(data);
+      //这里如果直接使用data，data中的收入支出是数字，而之前用于判断的是字符串,因此展示会出错，还有就是日期需要格式化
+      //传递moment到ejs文件在进行日期格式化
+      res.render("list", { accounts: data, moment: moment });
+    });
+});
+
+//添加记录
+router.get("/account/create", function (req, res, next) {
+  res.render("create");
+});
+
+//新增记录
+router.post("/account", (req, res) => {
+  //查看提交表单的数据
+  // console.log(req.body);
+  //插入数据库
+  AccountModel.create(
+    {
+      ...req.body,
+      //修改time属性,表单中的日期是字符串，需要转化为日期对象才能存入数据库中，使用Moment包完成日期转化
+      time: moment(req.body.time).toDate(),
+    },
+    (err, date) => {
+      if (err) {
+        res.status(500).send("插入失败");
+      }
+      //成功提醒
+      res.render("success", { msg: "添加成功哦~~~", url: "/account" });
+    },
+  );
+});
+
+//删除记录
+router.get("/account/:id", (req, res) => {
+  //获取 params 的 id 参数
+  let id = req.params.id;
+  //删除
+  AccountModel.deleteOne({ _id: id }, (err, data) => {
+    if (err) {
+      res.status(500).send("删除失败");
+      return;
+    }
+    //提醒
+    res.render("success", { msg: "删除成功~~~", url: "/account" });
+  });
+});
+
+module.exports = router;
+```
+
+修改`list.ejs`文件
+
+```ejs
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.css"
+      rel="stylesheet"
+    />
+    <style>
+      label {
+        font-weight: normal;
+      }
+      .panel-body .glyphicon-remove{
+        display: none;
+      }
+      .panel-body:hover .glyphicon-remove{
+        display: inline-block
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 col-lg-8 col-lg-offset-2">
+          <!-- 新增添加账单的按钮 -->
+          <div class="row">
+             <h2 class="col-xs-6">记账本</h2>
+             <h2 class="col-xs-6 text-right"><a href="/account/create" class="btn btn-primary">添加账单</a></h2>
+          </div>
+          <hr />
+          <div class="accounts">
+            <% accounts.forEach(item => { %>
+              <!-- 修改type判断为数字而不是字符串 -->
+            <div class="panel <%= item.type===-1 ? 'panel-danger' : 'panel-success'  %>">
+              <!-- 使用moment格式化时间 -->
+              <div class="panel-heading"><%= moment(item.time).format('YYYY-MM-DD') %></div>
+              <div class="panel-body">
+                <div class="col-xs-6"><%= item.title %></div>
+                <div class="col-xs-2 text-center">
+                  <span class="label <%= item.type===-1 ? 'label-warning' : 'label-success'  %>"><%= item.type===-1 ? '支出' : '收入'  %></span>
+                </div>
+                <div class="col-xs-2 text-right"><%= item.account %> 元</div>
+                <div class="col-xs-2 text-right">
+                  <!-- 修改id属性名，数据库中是_id，当然也可不修改，因为数据库也会在对象中添加一个id属性，值跟_id一样 -->
+                  <a class='delBtn' href="/account/<%= item._id %>">
+                  <span
+                    class="glyphicon glyphicon-remove"
+                    aria-hidden="true"
+                  ></span>
+                </a>
+                </div>
+              </div>
+            </div>
+            <% }) %>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <script>
+    //获取所有的delBtn，防止用户误删除
+    let delBtn=document.querySelectorAll('.delBtn');
+    //绑定事件
+    delBtn.forEach(item =>{
+      item.addEventListener('click',function(e){
+        if(confirm('您确定要删除该文档吗?')){
+          return true;
+        }else{
+          //阻止默认行为,不进行删除操纵
+          e.preventDefault();
+        }
+      })
+    })
+  </script>
+</html>
+```
+
+## 五、接口 API
+
+### 5.1 接口的简介
+
+接口是前后端通信的桥梁，简单来说一个接口就是服务器中的一个**路由规则**，它会根据请求响应对应结果。
+
+接口的单词是**API(Application Program Interface)**,所以有时接口又叫做API接口。
+
+接口的作用是**实现前后端通信**，专门的接口服务器与之前我们开发的服务器有一些区别，之前的服务器返回的内容要么是文件，要么就是html网页，而接口服务返回的结果数据大部分是**json格式的**。
+
+<span style='color:red'>前端使用**ajax请求**向接口服务器发送请求，服务器返回**json数据**让前端利用数据生成相关的页面内容。这种项目就是常说的**前后端分离项目**。</span>
+
+接口服务大多数情况都是由后端工程师开发的，开发使用的语言不限，可以是java、python或nodejs等。
+
+一般情况下接口都是前端工程师调用的，但有时后端工程师也会调用接口，比如短信服务接口、支付服务接口等。
+
+接口一般由下面4个部分组成(与路由规则组成类似)：
+
++ 请求方法
++ 接口地址(url)
++ 请求参数
++ 响应结果
+
+一个标准接口文档的示例：(大部分服务接口也是按照接口文档进行开发的)
+
+https://www.free-api.com/doc/681#google_vignette
+
+![image-20261130142218429](./assets/image-20261130142218429.png)
+
+### 5.2 RESTful API
+
+`RESTful API`是一种**特殊风格的接口**，其主要特点由如下几个：
+
++ URL中的路径表示**资源**，路径中**不能有动词**，例如`create`、`delete`、`update`等；
++ 操作资源要与**HTTP请求方法**对应，例如新增就是POST请求，删除就是DELETE请求...；
++ 操作结果要与**HTTP响应状态码**对应,例如找不到资源就要返回状态码404，禁止访问就要返回状态码403...。
+
+规则示例：
+
+| 操作         | 请求类型 | URL      | 返回                 |
+| ------------ | -------- | -------- | -------------------- |
+| 新增歌曲     | POST     | /song    | 返回新生成的歌曲信息 |
+| 删除歌曲     | DELETE   | /song/id | 返回一个空文档       |
+| 修改歌曲     | PUT      | /song/id | 返回更新后的歌曲信息 |
+| 修改歌曲     | PATCH    | /song/id | 返回更新后的歌曲信息 |
+| 获取所有歌曲 | GET      | /song    | 返回歌曲列表信息     |
+| 获取单个歌曲 | GET      | /song/id | 返回单个歌曲信息     |
+
+`json-server`是一个js编写的工具包，可用于**快速搭建RESTful API服务**。前端常用于搭建临时接口服务，用于前端功能测试。
+
+官方网址：https://github.com/typicode/json-server
+
+其操作步骤如下：
+
+1. 全局安装json-server `npm i -g json-server`，全局安装后才能使用指令查看版本 `json-server --version`;
+
+2. 创建JSON文件(`db.json`,文件名不一定非写db),编写基本结构；
+
+   ```json
+   {
+     "song":[
+           {"id":1,"name":"你好","singer":"无人"},
+           {"id":2,"name":"你好2","singer":"无人1"},
+           {"id":3,"name":"你好3","singer":"无人2"}
+     ],
+    "user":[
+           {"id":1,"name":"张三","age":18},
+           {"id":2,"name":"李四","age":22},
+     ]
+   }
+   ```
+
+3. **以json文件所在文件夹为工作目录**，执行启动服务命令：`json-server --watch db.json`,默认监听端口为3000。
+
+   ![image-20261130162845785](./assets/image-20261130162845785.png)
+
+4. 要测试接口，可使用**Postman工具**(英文)或者**APIPost工具**(中文)进行测试，浏览器中只能测试GET请求。
+
+   + http://localhost:3000/song **GET请求**就是查询song接口的所有数据
+
+   + http://localhost:3000/user/2 **GET请求**就是查询user接口中id为2的数据
+
+   + http://localhost:3000/song **POST请求**就是新增数据，其中新增数据放在请求体中，设置格式为raw中的json格式
+
+     ![image-20261130164314995](./assets/image-20261130164314995.png)
+
+   + http://localhost:3000/song/3 **DELETE请求**就是删除数据，其中返回值就是删除的数据对象
+
+     ![image-20261130164448551](./assets/image-20261130164448551.png)
+
+   + http://localhost:3000/song/3 **PUT请求**就是**完整更新**，PATCH请求就是**部分更新**，其中返回值就是更新的数据对象
+
+     ![image-20261130172225498](./assets/image-20261130172225498.png)
+   
+
+使用测试接口工具，可以将一套请求保存到**统一的文件夹**中，这样就可以设置**公共的请求头**或者**公共参数**等。
+
+**接口的文档**，也不需要手动写，可直接使用接口测试工具生成，ApiPost中点击**分享文档**就可以直接生成文档。   
+
+### 5.3 Exprss开发接口
+
+Express中的接口，本质就是**路由函数**。最简单的接口案例，服务器代码：
 
 ```js
 const express = require("express");
@@ -7505,7 +7824,186 @@ apiRouter.post("/post", express.urlencoded({ extended: false }), (req, res) => {
 module.exports = apiRouter;
 ```
 
-#### 4.5.1 接口跨域问题
+### 5.4 记账本案例优化-API版本
+
+添加了API服务后，就可以让记账本案例**不再只服务浏览器**，也可服务Android、平板、苹果等其他平台，该服务只提供json数据，具体的页面由前端根据数据动态生成。
+
+添加API服务的路由，为了区分网页路由，将网页路由放入**web文件夹**中，api接口放入**api文件夹**中。app.js中去修改了引入路由的路径，同时需要去使用新的api路由。
+
+![image-20261201120238954](./assets/image-20261201120238954.png)
+
+编写api路由服务，使用**RESTful风格**，其中路由服务不再需要返回ejs网页，都返回**json数据**。
+
+```js
+var express = require("express");
+var router = express.Router();
+
+//导入model文件
+const AccountModel = require("../../models/AccountModel");
+//导入moment包
+const moment = require("moment");
+
+//记账本的列表
+router.get("/account", function (req, res, next) {
+  //数据库查询数据，使用插入时间进行排序
+  AccountModel.find()
+    .sort({
+      time: -1,
+    })
+    .exec((err, data) => {
+      if (err) {
+        res.json({
+          //响应编号
+          code: "1001", //1001表示读取失败，每一个编号对应一种失败
+          //响应的信息
+          msg: "读取失败",
+          //响应的数据
+          data: null,
+        });
+        return;
+      }
+      //响应成功的提示,接口响应内容是json格式的数据
+      res.json({
+        //响应编号
+        code: "0000", //0000表示成功,也可以设置为20000表示成功
+        //响应的信息
+        msg: "读取成功",
+        //响应的数据
+        data: data,
+      });
+    });
+});
+
+//注意：添加记录 接口中不需要进入create页面，因此该路由规则删除
+// router.get("/account/create", function (req, res, next) {
+//   res.render("create");
+// });
+
+//新增记录
+router.post("/account", (req, res) => {
+  //对请求体数据进行验证，俗称表单验证，反正错误数据放入数据库，
+  //验证type，不通过直接返回失败
+  if (req.body.type !== -1 && req.body.type !== 1) {
+    res.json({
+      code: "1003",
+      msg: "创建失败,type值不对",
+      data: null,
+    });
+    return;
+  }
+
+  //插入数据库
+  AccountModel.create(
+    {
+      ...req.body,
+      //修改time属性,表单中的日期是字符串，需要转化为日期对象才能存入数据库中，使用Moment包完成日期转化
+      time: moment(req.body.time).toDate(),
+    },
+    (err, data) => {
+      if (err) {
+        res.json({
+          code: "1002",
+          msg: "创建失败",
+          data: null,
+        });
+        return;
+      }
+
+      res.json({
+        code: "0000",
+        msg: "创建成功",
+        data: data,
+      });
+    },
+  );
+});
+
+//删除记录,不再使用get，而是使用delete
+router.delete("/account/:id", (req, res) => {
+  //获取 params 的 id 参数
+  let id = req.params.id;
+  //删除
+  AccountModel.deleteOne({ _id: id }, (err, data) => {
+    if (err) {
+      res.json({
+        code: "2001",
+        msg: "删除失败",
+        data: null,
+      });
+      return;
+    }
+    res.json({
+      code: "0000",
+      msg: "删除成功",
+      data: data,
+    });
+  });
+});
+
+//获取单个账单信息
+router.get("/account/:id", (req, res) => {
+  //获取id参数
+  let { id } = req.params;
+
+  //查询数据库
+  AccountModel.findById(id, (err, data) => {
+    if (err) {
+      return res.json({
+        code: "1006",
+        msg: "读取单条数据失败",
+        data: null,
+      });
+    }
+    res.json({
+      code: "0000",
+      msg: "读取单条数据成功",
+      data: data,
+    });
+  });
+});
+
+//更新单个账单信息
+router.patch("/account/:id", (req, res) => {
+  //获取id参数
+  let { id } = req.params;
+  //更新数据库
+  AccountModel.updateOne({ _id: id }, req.body, (err, data) => {
+    if (err) {
+      return res.json({
+        code: "1007",
+        msg: "更新数据失败",
+        data: null,
+      });
+    }
+    //再次查询数据库获取最新的data数据
+    AccountModel.findById(id, (err, data) => {
+      if (err) {
+        return res.json({
+          code: "1006",
+          msg: "读取单条数据失败",
+          data: null,
+        });
+      }
+      res.json({
+        code: "0000",
+        msg: "更新成功",
+        data: data,
+      });
+    });
+  });
+});
+
+module.exports = router;
+
+```
+
+新增数据使用post请求，其中新增数据可以不再是表单提交的`urlencoded格式`，可以直接提交`json格式`的数据。
+
+![image-20261201121144486](./assets/image-20261201121144486.png)
+
+其他的接口测试跟之前的RESTful接口一致，这里就不再说明了。
+
+### 5.5 接口跨域问题
 
 **跨域**是指在浏览器中，一个域下的文档或脚本尝试请求另一个域的资源时，**域名、协议或端口号中任何一个的不同**都会被执行同源策略的浏览器拒绝。这是一种安全措施，用于**防止恶意文档获取敏感数据**。然而，在开发中，我们经常需要请求不同源的数据，这就需要跨域解决方案。
 
@@ -7574,11 +8072,11 @@ module.exports = apiRouter;
 1. **CORS**(主流的解决方案，推荐)；
 2. **JSONP**,只支持GET请求，对应POST请求的跨域问题无法解决
 
-使用**cors中间件**解决跨域问题，cors是Express的一个第三方中间件。其使用流程如下
+使用**cors中间件**解决跨域问题，`cors`是Express的一个第三方中间件。其使用流程如下
 
-1. 运行指令`npm i cors`安装包
-2. 导入中间件
-3. 在使用的路由之前调用`app.use(cors())`配置中间件
+1. 运行指令`npm i cors`安装包;
+2. 导入中间件;
+3. 在使用的路由之前调用`app.use(cors())`配置中间件。
 
 ```js
 const express = require("express");
@@ -7601,7 +8099,7 @@ app.listen(80, () => {
 
 ![image-20250912223338562](./assets/image-20250912223338562.png)
 
-#### 4.5.2 CORS 跨域资源共享
+### 5.6 CORS 跨域资源共享
 
 <strong style='font-size:20px;color:red'>CORS概念</strong>
 
@@ -7611,7 +8109,7 @@ app.listen(80, () => {
 
 ![image-20250912224139772](./assets/image-20250912224139772.png)
 
-> 注意：CORS主要是在**服务器端**进行配置，客户端浏览器处无需做任何额外的配置，就可请求开启了CORS的接口。
+> 注意：CORS主要是在**服务器端**进行配置，**客户端浏览器处无需做任何额外的配置**，就可请求开启了CORS的接口。
 
 CORS在浏览器中有**兼容性**。只有支持**XMLHttpRequest Level2**的浏览器才能正常访问开启CORS的服务器接口。例如IE10+,Chorme4+,FireFox3.5+以上版本的浏览器才行
 
@@ -7643,7 +8141,7 @@ Accpet、Accpet-Language、Content-Language、DPR、Downlink、Save-Data、Viewp
 
 如果超过了该范围，跨域请求的响应也会失败。
 
-如果确实需要发送额外的请求头信息，则需要在服务器端先声明。**额外的请求头声明**：
+如果确实需要发送额外的请求头信息，则需要在服务器端先声明，**额外的请求头声明**：
 
 > **Access-Control-Allow-Headers:'请求头名'**
 
@@ -7767,9 +8265,7 @@ html代码
 
 ![image-20250912233310218](./assets/image-20250912233310218.png)
 
-
-
-#### 4.5.3 JSONP
+### 5.7 JSONP
 
 **JSONP**是指浏览器通过`<script>`标签的**src属性**，请求服务器上的数据，同时服务器返回一个函数的调用的方式。
 
@@ -7777,9 +8273,9 @@ JSONP并不属于真正的Ajax请求，因为它没有使用**XMLHttpRequest**�
 
 之前案例中已配置了CORS中间件，为防止冲突，**必须在配置CORS中间件之前声明JSONP的接口**，否则JSONP接口会被处理成开启了CORS的接口。
 
-JSONP接口实现步骤
+JSONP接口实现步骤：
 
-1. 获取客户端发送过来的**回到函数的名字**;
+1. 获取客户端发送过来的**回调函数的名字**;
 2. 得到要发送给客户端的**JSON格式的数据**;
 3. 前两步的数据**拼接出一个函数调用的字符串;**
 4. 把拼接的字符串响应给客户端的`<script>`标签进行解析执行。
@@ -7797,7 +8293,8 @@ app.get("/api/jsonp", (req, res) => {
   console.log(funcName);
   //2.定义要发送的JSON数据
   const data = { name: "张三", age: 22 };
-  //3.拼接出函数调用,需转化对象数据为json格式
+   //核心就是返回js代码的函数调用
+  //3.拼接出函数调用,需转化对象数据为json格式，
   const scriptStr = `${funcName}(${JSON.stringify(data)})`;
   //4.响应拼接字符串
   res.send(scriptStr);
@@ -7840,6 +8337,7 @@ html发起JSONP请求
             url: "http://127.0.0.1/api/jsonp",
             //必须指定返回的data类型
             dataType: "jsonp",
+            //核心：执行成功的回调函数名被传递给服务器了
             success: function (res) {
               console.log(res);
             }
@@ -7859,11 +8357,71 @@ html发起JSONP请求
 
 ![image-20250912235813598](./assets/image-20250912235813598.png)
 
+JSONP就是利用script标签的跨域能力来发送请求，获取返回一段**包含函数调用js代码**，从而获取到数据。
 
+**案例：模拟script跨域请求**
 
-## 五、前后端身份验证
+编写一个get服务用于获取get请求，请求路径是`http://127.0.0.1:8000/jsonp-server`
 
-### 5.1 Web开发模式与身份认证
+```js
+const express = require("express");
+
+const app = express();
+
+//jsonp服务
+app.get("/jsonp-server", (request, response) => {
+  const data = {
+    name: "json名称测试"
+  };
+  //将数据转化为json字符串
+  let str = JSON.stringify(data);
+  //end返回结果，没有多余请求头,注意返回结果是一段js代码，该代码是函数调用
+  response.end(`handle(${str})`);
+});
+
+//监听服务
+app.listen(8000, () => {
+  console.log("服务器启动，8000端口监听中");
+});
+```
+
+利用js标签进行跨域请求，该html页面打开链接`file:///F:/学习/AJAX/代码/test7.html`,而script中的请求是`http://127.0.0.1:8000/jsonp-serverhttp://127.0.0.1:8000/jsonp-server`,两者完全不同源，因此是**跨域**请求。
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JSONP解决跨域问题</title>
+    <style>
+      #result {
+        width: 200px;
+        height: 100px;
+        border: solid red 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="result"></div>
+    <script>
+      //处理函数
+      function handle(data) {
+        const div = document.getElementById("result");
+        div.innerHTML = data.name;
+      }
+    </script>
+    <!--利用script标签发送请求-->
+    <script src="http://127.0.0.1:8000/jsonp-server"></script>
+  </body>
+</html>
+```
+
+最终结果，script请求成功，html中的`handle函数`被调用执行，页面div中展示服务器数据`json名称测试`。
+
+## 六、前后端身份验证
+
+### 6.1 Web开发模式与身份认证
 
 主流的Web开发模式有两种：
 
@@ -7896,7 +8454,7 @@ html发起JSONP请求
 
    1. **开发体验好**。前端只专注UI页面的开发，后端只专注api开发，前端有更多选择性，可使用**Vue**等框架进行开发；
    2. **用户体验好**。Ajax的技术可极大提高用户的体验，轻松实现**页面的局部刷新**，用户需要什么就刷新什么的效果；
-   3. **减轻了服务器端的渲染压力**。页面的最终效果是在每个**用户的浏览器中生成的**。也就是**客户端渲染**。
+   3. **减轻了服务器端的渲染压力**。页面的最终效果是在**每个用户的浏览器**中生成的。也就是**客户端渲染**。
 
    其缺点是**不利于SEO**。因为完整的html页面是在客户端动态拼接而成的，所以爬虫无法爬取有效信息。其解决方式是利用Vue、React等前端框架的**SSR(server side render)**技术，**模拟服务器端渲染**从而解决SEO问题。
 
@@ -7913,11 +8471,19 @@ html发起JSONP请求
 + 服务器端渲染的开发模式推荐使用的身份认证是：**Sessions认证机制**
 + 前后端分离的开发模式推荐使用的身份认证是：**JWT认证机制**。
 
-### 5.2 Session认证机制与Cookie
+HTTP协议是无状态性的，通俗来说就是**无法区分用户**。要让HTTP协议区分用户，就需要使用**会话控制**来解决：
+
+常见的会话控制的技术有：
+
+1. `Cookie`；
+2. `Session`；
+3. `Token`
+
+### 6.2 Cookie
 
 HTTP协议的**无状态性**是指客户端的**每次HTTP请求都是独立的**，连续多个请求之间没有直接的关系，**服务器不会主动保留每次HTTP请求的状态**。
 
-如何解除HTTP协议的无状态性限制，在Web开发中通常使用`Cookie`**保存用户请求信息**。该方式类似于生活中给客户会员卡从而让收银员通过会员卡确认用户信息。
+如何解除HTTP协议的无状态性限制，在Web开发中通常使用`Cookie`**保存用户请求信息**。该方式类似于生活中给客户**会员卡**从而让收银员通过会员卡确认用户信息。
 
 所谓Cookie是存储在**用户浏览器**中的一段**不超过4KB的字符串**。它由一个**名称(Name)**、一个**值(Value)**和其他几个用于控制Cookie**有效期、安全性、使用范围**的可选属性组成。可在浏览器中直接查看：
 
@@ -7930,7 +8496,9 @@ Cookie的几大特性：
 3. **大小限制**,一般为4KB限制；
 4. **有效时限**，cookie都有有效期，过期的cookie不会被自动发送给服务器。
 
-**Cookie在身份认证中的作用**：客户端**第一次请求服务器**时，服务器会通过**响应头的形式**，向客户端发送一个身份认证的Cookie,客户端会**自动**将Cookie**保存到浏览器**中。随后，当客户端浏览器每次请求服务器时，浏览器都会**自动**将身份认证相关的Cookie，通过**请求头的形式**发送给服务器，服务器通过该信息验证客户端的身份。当身份验明成功后，服务器就会根据当前身份**响应对应权限的内容**。
+**Cookie在身份认证中的作用**：客户端**第一次请求服务器**时，服务器会通过**响应头的形式**，向客户端发送一个身份认证的Cookie，该响应头的名称是`Set-Cookie`,其内容就是Cookie值(`key=value`的形式),客户端接收到该响应头就会**自动**将Cookie值**保存到浏览器**中。
+
+随后，当客户端浏览器每次请求服务器时，浏览器都会**自动**将身份认证相关的Cookie，通过**请求头的形式**发送给服务器,该请求头名就是`Cookie`，服务器通过该信息验证客户端的身份。当身份验明成功后，服务器就会根据当前身份**响应对应权限的内容**。
 
 ![image-20251003225114255](./assets/image-20251003225114255.png)
 
@@ -7938,17 +8506,73 @@ Cookie的几大特性：
 
 ![image-20251003225506030](./assets/image-20251003225506030.png)
 
-Cookie是存储在浏览器中的，并且浏览器提供了**读写Cookie的API**，因此**Cookie很容易被伪造**，**不具有安全性**。因此不建议将服务器重要的隐私数据通过Cookie的形式发送给浏览器。
+### 6.3 Express中使用Cookie
 
-要**提高Cookie的安全性**，可通过在服务器端进行Cookie内容确认。其操作类似于Cookie是超市会员卡，会员卡是否有效还需要再次在收银机上进行刷卡认证才行，这种"会员卡+刷卡认证"的设计理念就是**Session认证机制的精髓**。
+express中创建与删除cookie都有内置的方法，直接调用即可。而要很简单的读取cookie的内容，需安装一个工具包`cookie-parser`,安装指令`npm i cookie-parser`。
 
-Session核心：身份认证信息保存在**服务器端**。并在服务器端进行认证。
+```js
+const express = require("express");
+//导入cookie-parser包
+const cookieParser = require("cookie-parser");
+const app = express();
+
+//使用包,其实也是一个中间件
+app.use(cookieParser());
+
+//设置cookie
+app.get("/setCookie", (req, res) => {
+  //验证用户
+  if (req.query.name === "zhangsan" && req.query.password === "123456") {
+    //1.设置普通cookie,该cookie没有时间限制，但浏览器关闭就会被销毁
+    // res.cookie("name", req.query.name);
+    //2.设置有时间的cookie,该cookie没浏览器关闭也不会被销毁，到达时效就会失效，单位为毫秒,设置cookie有效时间为1分钟
+    //设置成功后响应头的内容 Set-Cookie:name=zhangsan; Max-Age=60; Path=/; Expires=Tue, 01 Dec 2026 08:35:27 GMT
+    res.cookie("name", req.query.name, { maxAge: 60 * 1000 });
+    res.cookie("theme", "blue"); //cookie可以设置很多个，内容可以是各种各样的
+    res.send("登录成功");
+  } else {
+    res.send("登录失败");
+  }
+});
+
+//删除cookie 一般用户退出登录时使用
+app.get("/removeCookie", (req, res) => {
+  //删除cookie的响应头内容 Set-Cookie: name=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT
+  //说明删除的原理就是将cookie的值设置为空，然后时间设置为1970，浏览器拿到这个set-cookie就会直接删除对应cookie
+  res.clearCookie("name");
+  res.send("删除cookie成功");
+});
+
+//读取cookie 为了获取简便就安装工具包 cookie-parser
+app.get("/getCookie", (req, res) => {
+  //使用了cookie-parser 就可以使用cookies直接获取cookie
+  console.log(req.cookies); //{ theme: 'blue', name: 'zhangsan' }
+  res.send(`欢迎您！${req.cookies.name}`);
+});
+
+// app.listen(3000);
+app.listen(3000, () => {
+  console.log("服务器启动成功，地址为 localhost:3000");
+});
+```
+
+Cookie是**存储在浏览器**中的，并且浏览器提供了**读写Cookie的API**，因此**Cookie很容易被伪造**，**不具有安全性**。因此不建议将服务器重要的隐私数据通过Cookie的形式发送给浏览器。
+
+### 6.4 Session
+
+要**提高Cookie的安全性**，可通过在服务器端进行Cookie内容确认。其操作类似于Cookie是超市会员卡，会员卡是否有效还需要再次在收银机上进行刷卡认证才行，这种**"会员卡+刷卡认证"**的设计理念就是**Session认证机制的精髓**。
+
+<span style="color:red">Session核心：身份认证信息保存在**服务器端**。并在服务器端进行认证。</span>
 
 **Session认证的工作原理流程**
 
 ![image-20251003231359541](./assets/image-20251003231359541.png)
 
-### 5.3 Express中使用Session认证
+服务器访问数据库校验用户信息成功后，就会创建`session`信息(是一个session对象)，然后将`session_id`值通过`Set-Cookie`响应头返回给浏览器。
+
+有了cookie,下次用户访问时就会自动携带cookie，服务器通过cookie中的`session_id`值确定用户信息。
+
+### 6.5 Express中使用Session
 
 先安装`express-session`中间件，安装指令如下,要搭配4.17.1版本的express，建议安装版本1.17.1
 
@@ -7962,7 +8586,7 @@ npm i express-session
 
 编写静态页面`index.html`,其功能就是页面加载完成后，**自动发送**一个get请求`/api/username`，验证用户是否登录。
 
-如果index.html已经登录，则展示一个退出按钮，退出按钮发送post请求`/api/logout`(这里的请求都是ajax请求)。
+如果`index.html`已经登录，则展示一个退出按钮，退出按钮发送post请求`/api/logout`(这里的请求都是ajax请求)。
 
 <strong style='color:red'>index.html页面内容</strong>
 
@@ -8068,7 +8692,7 @@ app.use(
   session({
     secret: "mydemo", //密钥
     resave: false,
-    saveUninitialized: true
+    saveUninitialized: true  //是否每一次请求都设置一个cookie用来存储session的id
   })
 );
 
@@ -8112,17 +8736,568 @@ app.listen(80, function () {
 
 最终效果就是没登录无法访问index页面内容，会自动跳转到登录页面，登录成功就可访问index页面内容。
 
-### 5.4 JWT认证机制
+**案例2：通过数据库保存session信息**
+
+需安装两个包`express-session`操作session和`connect-mongo`操作数据库。`npm i express-session connect-mongo`
+
+如果`connect-mongo`出现错误，建议安装4版本`npm i connect-mongo@4`，最新的版本使用方法可能改变。
+
+```js
+const express = require("express");
+//引入安装express-session 与 connect-mongo包
+const session = require("express-session");
+const MongoStore = require("connect-mongo");
+
+const app = express();
+
+//设置session
+app.use(
+  session({
+    name: "sid", //设置生成cookie的name，默认值是connect.sid
+    secret: "addddloi", //参与加密的字符串(又称签名) 加盐
+    saveUninitialized: false, //是否为每次请求都设置一个cookie用来存储session的id,false就是用户没用session就不创建
+    resave: true, //是否在每次请求时重新保存session，相当于session的刷新，例如session时效是20分钟，每发送一次请求，时间就会重新开始计算
+    store: MongoStore.create({
+      mongoUrl: "mongodb://127.0.0.1:27017/project", //数据库连接设置，数据库名为project,可以取其他名字
+    }),
+    cookie: {
+      httpOnly: true, //设置为true开启后，前端就无法通过js中document.cookie来访问cookie，cookie本身上也会多一个httpOnly属性
+      maxAge: 1000 * 60 * 5, //设置sessionID的过期时间，同时cookie的过期时间也会设置
+    },
+  }),
+);
+
+//创建session
+app.get("/login", (req, res) => {
+  //验证用户
+  if (req.query.name === "zhangsan" && req.query.password === "123456") {
+    //设置session要保存的信息
+    req.session.username = "zhangsan";
+    req.session.uid = "ssss";
+    res.send("登录成功");
+  } else {
+    res.send("登录失败");
+  }
+});
+
+//session的读取 购物车功能模拟
+app.get("/cart", (req, res) => {
+  //检测session是否存在用户信息
+  //这里的session信息是工具自动通过你的sessionId去数据库中取到的内容
+  if (req.session.username) {
+    res.send(`购物车页面，欢迎你${req.session.username}`);
+  } else {
+    res.send("你还没有登录");
+  }
+});
+
+//session的销毁 用户退出登录
+app.get("/logout", (req, res) => {
+  req.session.destroy(() => {
+    res.send("退出成功");
+  });
+});
+
+app.listen(3000, () => {
+  console.log("服务器启动成功，地址为 localhost:3000");
+});
+```
+
+登录只需要发送请求 http://localhost:3000/login?name=zhangsan&password=123456即可。
+
+session与cookie区别：
+
+1. 存储的位置，cookie是浏览器，session是服务端；
+2. 安全性：cookie是以明文的方式存放在客户端的，安全性相对较低；session存放在服务器中，所有安全相对较好；
+3. 网络传输量：cookie设置内容过多会增大报文体积，会影响传输效率，session数据存储在服务器，只通过cookie传递id,不影响效率；
+4. 存储限制：浏览器限制单个cookie保存的数据不能超过4K,且单个域名下的存储数量也有限制，session数据存储在服务器中，没有这些限制。
+
+### 6.6 记事本案例优化-添加用户功能与session认证
+
+添加用户模型`UserModel.js`，用于存储用户数据到数据库中
+
+```js
+//用户模型
+const mongoose = require("mongoose");
+
+//创建模型，只需要保存用户名与密码
+let UserSchema = new mongoose.Schema({
+  username: String,
+  password: String,
+});
+//创建模型对象
+let UserModel = mongoose.model("users", UserSchema);
+
+//导出模型
+module.exports = UserModel;
+```
+
+添加用户路由`auth.js`，放入web文件夹下。其中要存入密码数据到数据库中时，最好进行加密。
+
+这里就使用经典的**单向加密算法**`md5`进行加密。安装指令`npm i md5`
+
+```js
+//用户认证相关路由
+var express = require("express");
+var router = express.Router();
+
+//导入用户模型
+const UserModel = require("../../models/UserModel");
+//导入md5加密
+const md5 = require("md5");
+
+//1. 注册页面
+router.get("/reg", (req, res) => {
+  //响应注册页面,要编写正确的路径，注意注册页面reg.ejs外面还有一层文件夹auth
+  res.render("auth/reg");
+});
+
+//注册用户
+router.post("/reg", (req, res) => {
+  //获取请求体数据，利用数据做表单验证,要求用户名与密码不能为空
+  if (!req.body.username || !req.body.password) {
+    res.status(500).send("用户名与密码不能为空");
+    return;
+  }
+  //数据验证通过，插入数据到数据库中,密码需要进行md5加密。
+  // md5加密是单向的，也就是只能加密不能解密，要对比只能对新数据加密对比加密后的内容
+  UserModel.create(
+    { ...req.body, password: md5(req.body.password) },
+    (err, data) => {
+      if (err) {
+        return res.status(500).send("注册失败");
+      }
+      //注册成功并跳转到登录页面
+      res.render("success", { msg: "注册成功", url: "/login" });
+    },
+  );
+});
+
+//2. 登录页面
+router.get("/login", (req, res) => {
+  //响应登录页面,其内容跟注册页面差不多
+  res.render("auth/login");
+});
+
+//登录
+router.post("/login", (req, res) => {
+  //获取用户名与密码
+  let { username, password } = req.body;
+  //查询数据库，密码要进行md5加密
+  UserModel.findOne(
+    { username: username, password: md5(password) },
+    (err, data) => {
+      //数据库错误
+      if (err) {
+        return res.status(500).send("登录失败，请稍后再试。。");
+      }
+      //判断data是否读取成功,data为空时
+      if (!data) {
+        return res.send("账户或密码错误");
+      }
+      //登录成功响应,跳转到账单页面
+      res.render("success", { msg: "登录成功", url: "/account" });
+    });
+});
+module.exports = router;
+```
+
+编写注册页面`reg.ejs`,为防止页面太多混乱，将用户相关内容的页面统一放入一个auth文件夹下。
+
+```ejs
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>注册页面</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="row">
+        <div class="col-xs-12 col-md-8 col-md-offset-2 col-lg-4 col-lg-offset-4">
+          <h2>注册</h2>
+          <hr />
+          <form method="post" action="/reg">
+            <div class="form-group">
+              <label for="item">用户名</label>
+              <!-- name属性必须有，有了才能提交表单数据 -->
+              <input
+                name="username"
+                type="text"
+                class="form-control"
+                id="item"
+              />
+            </div>
+            <div class="form-group">
+              <label for="time">密码</label>
+              <input
+                name="password"
+                type="text"
+                class="form-control"
+                id="time"
+              />
+            </div>
+            <hr />
+            <button type="submit" class="btn btn-primary btn-block">
+              注册
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+```
+
+编写登录页面`login.ejs`,其内容基本与注册一样。
+
+```ejs
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>登录页面</title>
+    <link
+      href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <div class="row">
+        <div
+          class="col-xs-12 col-md-8 col-md-offset-2 col-lg-4 col-lg-offset-4"
+        >
+          <h2>登录</h2>
+          <hr />
+          <form method="post" action="/login">
+            <div class="form-group">
+              <label for="item">用户名</label>
+              <!-- name属性必须有，有了才能提交表单数据 -->
+              <input
+                name="username"
+                type="text"
+                class="form-control"
+                id="item"
+              />
+            </div>
+            <div class="form-group">
+              <label for="time">密码</label>
+              <input
+                name="password"
+                type="text"
+                class="form-control"
+                id="time"
+              />
+            </div>
+            <hr />
+            <button type="submit" class="btn btn-primary btn-block">
+              登录
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+```
+
+`app.js`文件中引入并使用新添加的用户路由的内容
+
+![image-20261202160805858](./assets/image-20261202160805858.png)
+
+上边用户的登录与注册功能已经完成。下面就是利用登录信息完成**session认证功能**。要实现session功能，依然要安装之前使用的两个包
+
+```npm
+npm i express-session connect-mongo@4
+```
+
+然后将session配置内容放入`app.js`中
+
+![image-20261202165546132](./assets/image-20261202165546132.png)
+
+使用session,在**登录成功时写入用户信息到session中**。添加**退出登录**的路由规则，修改`auth.js`文件。
+
+```js
+//用户认证相关路由
+var express = require("express");
+var router = express.Router();
+
+//导入用户模型
+const UserModel = require("../../models/UserModel");
+//导入md5加密
+const md5 = require("md5");
+
+//注册页面
+router.get("/reg", (req, res) => {
+  //响应注册页面,要编写正确的路径，注意注册页面reg.ejs外面还有一层文件夹auth
+  res.render("auth/reg");
+});
+
+//注册用户
+router.post("/reg", (req, res) => {
+  //获取请求体数据，利用数据做表单验证,要求用户名与密码不能为空
+  if (!req.body.username || !req.body.password) {
+    res.status(500).send("用户名与密码不能为空");
+    return;
+  }
+  //数据验证通过，插入数据到数据库中,密码需要进行md5加密。
+  // md5加密是单向的，也就是只能加密不能解密，要对比只能对新数据加密对比加密后的内容
+  UserModel.create(
+    { ...req.body, password: md5(req.body.password) },
+    (err, data) => {
+      if (err) {
+        return res.status(500).send("注册失败");
+      }
+      //注册成功并跳转到登录页面
+      res.render("success", { msg: "注册成功", url: "/login" });
+    },
+  );
+});
+
+//登录页面
+router.get("/login", (req, res) => {
+  //响应登录页面,其内容跟注册页面差不多
+  res.render("auth/login");
+});
+
+//登录
+router.post("/login", (req, res) => {
+  //获取用户名与密码
+  let { username, password } = req.body;
+  //查询数据库，密码要进行md5加密
+  UserModel.findOne(
+    { username: username, password: md5(password) },
+    (err, data) => {
+      //数据库错误
+      if (err) {
+        return res.status(500).send("登录失败，请稍后再试。。");
+      }
+      //判断data是否读取成功,data为空时
+      if (!data) {
+        return res.send("账户或密码错误");
+      }
+
+      //写入session 用户名与用户文档的的id存入session
+      req.session.username = data.username;
+      req.session._id = data._id;
+      //登录成功响应,跳转到账单页面
+      res.render("success", { msg: "登录成功", url: "/account" });
+    },
+  );
+});
+
+//退出登录
+router.get("/logout", (req, res) => {
+  //销毁session即可
+  req.session.destroy(() => {
+    res.render("success", { msg: "退出登录成功", url: "/login" });
+  });
+});
+
+module.exports = router;
+```
+
+光写入session还没完成对用户身份的验证，需要用户发送相关请求时，验证是否有session，有才允许访问页面。这里就使用中间件完成。中间件函数`checkLoginMiddleware`可以单独写到单独的文件`checkLoginMiddleware.js`中,新建一个`middlewares`文件夹专门存放这类中间件，方便后续查找修改。
+
+```js
+//检测登录的中间件
+module.exports = (req, res, next) => {
+  if (!req.session.username) {
+    //没有session，直接重定向跳转到登录页面
+    return res.redirect("/login");
+  }
+  //通过就直接进入页面
+  next();
+};
+```
+
+使用中间件,修改`index.js`文件。同时添加**首页与404页面功能**，首页就是`/`路径的请求，404就是**找不到网页时**弹出的页面。
+
+```js
+var express = require("express");
+//导入model文件
+const AccountModel = require("../../models/AccountModel");
+//导入moment包
+const moment = require("moment");
+//导入中间件
+let checkLoginMiddleware = require("../../middlewares/checkLoginMiddleware");
+
+//创建路由对象
+var router = express.Router();
+
+//添加首页的路由规则
+router.get("/", (req, res) => {
+  //直接重定向到 /account即可
+  res.redirect("/account");
+});
+
+//记账本的列表 使用路由中间件checkLoginMiddleware
+router.get("/account", checkLoginMiddleware, function (req, res, next) {
+  //数据库查询数据，使用插入时间进行排序
+  AccountModel.find()
+    .sort({
+      time: -1,
+    })
+    .exec((err, data) => {
+      if (err) {
+        res.status(500).send("查询失败");
+        return;
+      }
+      // console.log(data);
+      //这里如果直接使用data，data中的收入支出是数字，而之前用于判断的是字符串,因此展示会出错，还有就是日期需要格式化
+      //传递moment到ejs文件在进行日期格式化
+      res.render("list", { accounts: data, moment: moment });
+    });
+});
+
+//添加记录
+router.get("/account/create", checkLoginMiddleware, function (req, res, next) {
+  res.render("create");
+});
+
+//新增记录
+router.post("/account", checkLoginMiddleware, (req, res) => {
+  //查看提交表单的数据
+  // console.log(req.body);
+  //插入数据库
+  AccountModel.create(
+    {
+      ...req.body,
+      //修改time属性,表单中的日期是字符串，需要转化为日期对象才能存入数据库中，使用Moment包完成日期转化
+      time: moment(req.body.time).toDate(),
+    },
+    (err, data) => {
+      if (err) {
+        res.status(500).send("插入失败");
+      }
+      //成功提醒
+      res.render("success", { msg: "添加成功哦~~~", url: "/account" });
+    },
+  );
+});
+
+//删除记录
+router.get("/account/:id", checkLoginMiddleware, (req, res) => {
+  //获取 params 的 id 参数
+  let id = req.params.id;
+  //删除
+  AccountModel.deleteOne({ _id: id }, (err, data) => {
+    if (err) {
+      res.status(500).send("删除失败");
+      return;
+    }
+    //提醒
+    res.render("success", { msg: "删除成功~~~", url: "/account" });
+  });
+});
+
+module.exports = router;
+```
+
+编写`404.ejs`页面
+
+```ejs
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404</title>
+  </head>
+  <body>
+    <!-- 最简单的404 如果要使用img图片，记得把图片资源保存到public中而不是views文件夹中 -->
+    <!-- <h1>404 Not Found</h1> -->
+    <!-- 使用公益404 -->
+    <script src="//volunteer.cdn-go.cn/404/latest/404.js"></script>
+  </body>
+</html>
+```
+
+在app.js中使用404页面
+
+![image-20261203120802323](./assets/image-20261203120802323.png)
+
+编写退出登录按钮在`list.ejs`中
+
+![image-20261202181637455](./assets/image-20261202181637455.png)
+
+### 6.7 跨站请求伪造 CSRF
+
+所谓**跨站请求伪造**，就是在不同服务的请求，例如一个5500端口的服务发送3000端口的退出登录请求，导致3000端口的账户被退出。相当于A、B两个网站，打开B网址时，发送了一些A网站请求，结果导致A网站出错，并且B网站发送A网站请求时还会**携带A网站的Cookie**。
+
+案例：模拟跨站请求伪造，编写一个攻击的网页`attack.html`，使用live_server启动。
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>跨站请求伪造模拟</title>
+    <!-- 核心就是使用link标签直接发送3000端口的退出登录请求 -->
+    <link rel="stylesheet" href="http://127.0.0.1:3000/logout" />
+  </head>
+  <body></body>
+</html>
+```
+
+如果伪造失败，是因为浏览器过滤的请求的cookie，这也是一种解决方式
+
+![image-20261203113652819](./assets/image-20261203113652819.png)
+
+当然还可以将退出登录的logout设置为post请求，这样就可以屏蔽所有get请求。
+
+```js
+//退出登录
+// router.get("/logout", (req, res) => {
+//   //销毁session即可
+//   req.session.destroy(() => {
+//     res.render("success", { msg: "退出登录成功", url: "/login" });
+//   });
+// });
+router.post("/logout", (req, res) => {
+  //销毁session即可
+  req.session.destroy(() => {
+    res.render("success", { msg: "退出登录成功", url: "/login" });
+  });
+});
+```
+
+修改退出登录的按钮从a连接变为form表单提交
+
+```ejs
+ <!-- <a href="/logout" class="btn btn-danger">退出登录</a> -->
+ <form action="/logout" method="post">
+    <button class="btn btn-danger">退出登录</button>
+ </form>
+```
+
+### 6.8 JWT认证机制
 
 Session认证机制需配合Cookie才能实现，但由于**Cookie默认不支持跨域访问**，所有当涉及前端跨域请求后端接口时，需要做很多额外的配置才能实现Session认证。这时就推荐使用**JWT认证**来代替Session认证。
 
-**JWT(JSON Web Token)**,**Token**是令牌的意思，其核心就是利用生成Token字符串进行身份验证。是目前最流行的**跨域认证解决方案**。
+**Token**是令牌的意思,是服务端生成并返回给http客户端的**一串加密的字符串**。Token中保存着用户信息。可实现会话控制，常用于**移动端APP**。
 
-JWT工作原理图如下：
+**Token**的特点：
+
++ 服务端压力更小，数据存储在客户端的；
++ 相对更安全，数据加密，也可以避免CSRF(跨站请求伪造)；
++ 扩展性更强，多个服务间可进行共享token，增加服务节点也更简单，如果使用session,每增加一个服务都要同步session数据才行；
++ 与Cookie很像，但Token需要自己**手动发送请求时携带**，且数据存储位置也不同。
+
+**JWT(JSON Web Token)**，其核心就是利用生成Token字符串进行身份验证。是目前最流行的**跨域认证解决方案**。JWT让Token生成与校验变得更加规范。
+
+JWT工作原理图如下：(Token的内容一般是保存在**响应体**中返回客户端的)
 
 ![image-20251005163538908](./assets/image-20251005163538908.png)
 
-总结:服务器根据用户信息生成token字符串，发送token保存在客户端浏览器中。服务器通过还原Token字符串的形式来认证用户身份。
+<span style="color:red">总结:服务器根据用户信息生成token字符串，发送token保存在客户端浏览器中。服务器通过还原Token字符串的形式来认证用户身份。</span>
 
 JWT与session相反,session验证信息保存在**服务器端**，JWT验证信息保存在**客户端**浏览器中。
 
@@ -8144,17 +9319,46 @@ Header与Signature是**安全性**相关的部分，主要为了保证Token的�
 Authorization: Bearer <token>
 ```
 
-### 5.5 Express中使用JWT
+### 6.9 Express中使用JWT
 
-安装JWT相关两个包`jsonwebtoken`是**生成jwt的**，`express-jwt`是**解析还原jwt为JSON对象**，防止出错推荐使用版本5.3.3
+安装JWT相关两个包`jsonwebtoken`是**生成token的**与校验token的
 
 ```js
-npm i jsonwebtoken express-jwt@5.3.3
+npm i jsonwebtoken 
 ```
 
-JWT使用案例：
+简单使用`jsonwebtoken`的案例
 
-先配置package.json文件内容如下，
+```js
+//导入jwt
+const jwt = require("jsonwebtoken");
+
+//生成token，第一个参数是要加密保存的用户信息，第二个参数是密钥，第三个参数是配置，这里设置token有效时间为60s
+let token = jwt.sign(
+  {
+    username: "zhangsan",
+  },
+  "adkey",
+  { expiresIn: 60 },
+);
+//打印生成的token
+console.log(token);
+
+//校验token 
+//第一个参数是token值，第二个参数是密钥，第三个参数是回调函数
+jwt.verify(token, "adkey", (err, data) => {
+  if (err) return console.log("校验失败");
+  console.log("校验token成功");
+});
+```
+
+`express-jwt`是**解析还原jwt为JSON对象**，防止出错推荐使用版本5.3.3
+
+```js
+npm i express-jwt@5.3.3
+```
+
+**JWT使用案例**：先配置`package.json`文件内容如下，
 
 ```json
 {
@@ -8178,7 +9382,7 @@ JWT使用案例：
 }
 ```
 
-执行指令`npm i`安装所有依赖包，并创建app.js文件编写核心代码。
+执行指令`npm i`安装所有依赖包，并创建`app.js`文件编写核心代码。
 
 jwt案例的核心代码`app.js`，主要功能为**生成token**与**解析token**（其中`unless`函数很重要），以及**token数据返回**与**token错误处理**。
 
@@ -8207,7 +9411,7 @@ const secretKey = "mySecret No1 ^_^";
 //2.解析token JWT 字符串解析还原成 JSON 对象的全局中间件
 //expressJWT是中间件函数，其参数是一个对象，用于设置解析密钥
 //.unless函数用来指定哪些接口不需要访问权限，使用正则表达式配置路径，^表示以什么开头，\表示转义
-//配置成功后，该中间件就会把解析出来的用户信息挂载到req.user属性上
+//配置成功后，该中间件就会把解析出来的用户信息挂载到req.user属性上,token验证是自动进行的
 app.use(expressJWT({ secret: secretKey }).unless({ path: [/^\/api\//] }));
 
 // 登录接口
@@ -8276,3 +9480,1986 @@ app.listen(8888, function () {
 如果不使用错误处理，token错误会导致服务器崩溃。
 
 ![image-20251005181528221](./assets/image-20251005181528221.png)
+
+### 6.10 记事本案例优化-API接口添加用户功能与token验证
+
+之前我们只使用session验证了网页请求用户身份，API的内容还是可以直接访问。这里就使用token追加上验证内容。
+
+![image-20261203134456840](./assets/image-20261203134456840.png)
+
+编写`auth.js`路由文件内容，内容大部分与网页的`auth.js`差不多，只是返回内容变为**json对象**，不用`session`而是使用`token`。
+
+```js
+//用户认证相关路由
+var express = require("express");
+//导入用户模型
+const UserModel = require("../../models/UserModel");
+//导入md5加密
+const md5 = require("md5");
+//导入jwt
+const jwt = require("jsonwebtoken");
+//读取密钥配置项
+const { SECRET } = require("../../config/config");
+
+var router = express.Router();
+//注册用户
+router.post("/reg", (req, res) => {
+  //获取请求体数据，利用数据做表单验证,要求用户名与密码不能为空
+  if (!req.body.username || !req.body.password) {
+    //修改返回内容为json
+    res.json({
+      code: "2001",
+      msg: "用户名与密码不能为空",
+      data: null,
+    });
+    return;
+  }
+  //数据验证通过，插入数据到数据库中,密码需要进行md5加密。
+  // md5加密是单向的，也就是只能加密不能解密，要对比只能对新数据加密对比加密后的内容
+  UserModel.create(
+    { ...req.body, password: md5(req.body.password) },
+    (err, data) => {
+      if (err) {
+        return res.json({
+          code: "2002",
+          msg: "注册失败",
+          data: null,
+        });
+      }
+      //注册成功
+      res.json({
+        code: "0000",
+        msg: "注册成功",
+        data: data,
+      });
+    },
+  );
+});
+
+//登录
+router.post("/login", (req, res) => {
+  //获取用户名与密码
+  let { username, password } = req.body;
+  //查询数据库，密码要进行md5加密
+  UserModel.findOne(
+    { username: username, password: md5(password) },
+    (err, data) => {
+      //数据库错误
+      if (err) {
+        return res.json({
+          code: "2003",
+          msg: "登录失败，请稍后再试。。",
+          data: null,
+        });
+      }
+      //判断data是否读取成功,data为空时
+      if (!data) {
+        return res.json({
+          code: "2004",
+          msg: "账户或密码错误",
+          data: null,
+        });
+      }
+
+      //创建token,有效时间为7天
+      let token = jwt.sign(
+        {
+          username: data.username,
+          _id: data._id,
+        },
+        SECRET,
+        { expiresIn: 60 * 60 * 24 * 7 },
+      );
+
+      //登录成功响应token
+      return res.json({
+        code: "0000",
+        msg: "登录成功",
+        data: token,
+      });
+    },
+  );
+});
+
+//退出登录
+router.post("/logout", (req, res) => {
+  //服务端无法直接移除token，该请求成功后，就需要客户端自己主动删除token才行
+  res.json({
+    code: "0000",
+    msg: "退出登录成功",
+    data: null,
+  });
+});
+
+module.exports = router;
+```
+
+登录成功，会返回token
+
+![image-20261203140609529](./assets/image-20261203140609529.png)
+
+记账本api中进行**token校验**，通过的接口才返回数据。为了防止token密钥到处写不好修改，直接就配置到`config.js`文件中。
+
+```js
+//配置文件
+module.exports = {
+  DBHOST: "127.0.0.1",
+  DBPORT: 27017,
+  DBNAME: "abc",
+  // 配置token密钥
+  SECRET: "key",
+};
+```
+
+创建一个中间件文件`checkTokenMiddleware.js`编写token验证的中间件函数
+
+```js
+//导入jwt包
+const jwt = require("jsonwebtoken");
+//读取密钥配置项
+const { SECRET } = require("../config/config");
+
+module.exports = (req, res, next) => {
+  //获取token,一般token放在请求头中
+  let token = req.get("token");
+  if (!token) {
+    return res.json({
+      code: "2008",
+      msg: "token缺失",
+      data: null,
+    });
+  }
+
+  //校验token
+  jwt.verify(token, SECRET, (err, data) => {
+    if (err) {
+      return res.json({
+        code: "2009",
+        msg: "token校验失败",
+        data: null,
+      });
+    }
+    //如果token校验成功,执行后续内容
+    //req中新建user变量保存用户信息，这里保存的是当前token验证通过的用户信息，这样就方便后续直接读取使用
+    req.user = data;
+    next();
+  });
+};
+```
+
+API接口使用token校验的中间件，`accout.js`文件依然是引入并使用`checkTokenMiddleware`函数即可
+
+```js
+var express = require("express");
+//导入model文件
+const AccountModel = require("../../models/AccountModel");
+//导入moment包
+const moment = require("moment");
+
+//声明中间件
+let checkTokenMiddleware = require("../../middlewares/checkTokenMiddleware");
+
+var router = express.Router();
+//记账本的列表
+router.get("/account", checkTokenMiddleware, function (req, res, next) {
+  //打印用户信息
+  console.log(req.user);
+  //token校验成功,进行数据库查询数据，使用插入时间进行排序
+  AccountModel.find()
+    .sort({
+      time: -1,
+    })
+    .exec((err, data) => {
+      if (err) {
+        res.json({
+          //响应编号
+          code: "1001", //1001表示读取失败，每一个编号对应一种失败
+          //响应的信息
+          msg: "读取失败",
+          //响应的数据
+          data: null,
+        });
+        return;
+      }
+      //响应成功的提示,接口响应内容是json格式的数据
+      res.json({
+        //响应编号
+        code: "0000", //0000表示成功,也可以设置为20000表示成功
+        //响应的信息
+        msg: "读取成功",
+        //响应的数据
+        data: data,
+      });
+    });
+});
+
+//新增记录
+router.post("/account", checkTokenMiddleware, (req, res) => {
+  //对请求体数据进行验证，俗称表单验证，反正错误数据放入数据库，
+  //验证type，不通过直接返回失败
+  console.log(req.body.type);
+  if (req.body.type !== -1 && req.body.type !== 1) {
+    res.json({
+      code: "1003",
+      msg: "创建失败,type值不对",
+      data: null,
+    });
+    return;
+  }
+
+  //插入数据库
+  AccountModel.create(
+    {
+      ...req.body,
+      //修改time属性,表单中的日期是字符串，需要转化为日期对象才能存入数据库中，使用Moment包完成日期转化
+      time: moment(req.body.time).toDate(),
+    },
+    (err, data) => {
+      if (err) {
+        res.json({
+          code: "1002",
+          msg: "创建失败",
+          data: null,
+        });
+        return;
+      }
+
+      res.json({
+        code: "0000",
+        msg: "创建成功",
+        data: data,
+      });
+    },
+  );
+});
+
+//删除记录,不再使用get，而是使用delete
+router.delete("/account/:id", checkTokenMiddleware, (req, res) => {
+  //获取 params 的 id 参数
+  let id = req.params.id;
+  //删除
+  AccountModel.deleteOne({ _id: id }, (err, data) => {
+    if (err) {
+      res.json({
+        code: "2001",
+        msg: "删除失败",
+        data: null,
+      });
+      return;
+    }
+    res.json({
+      code: "0000",
+      msg: "删除成功",
+      data: data,
+    });
+  });
+});
+
+//获取单个账单信息
+router.get("/account/:id", checkTokenMiddleware, (req, res) => {
+  //获取id参数
+  let { id } = req.params;
+
+  //查询数据库
+  AccountModel.findById(id, (err, data) => {
+    if (err) {
+      return res.json({
+        code: "1006",
+        msg: "读取单条数据失败",
+        data: null,
+      });
+    }
+    res.json({
+      code: "0000",
+      msg: "读取单条数据成功",
+      data: data,
+    });
+  });
+});
+
+//更新单个账单信息
+router.patch("/account/:id", checkTokenMiddleware, (req, res) => {
+  //获取id参数
+  let { id } = req.params;
+  //更新数据库
+  AccountModel.updateOne({ _id: id }, req.body, (err, data) => {
+    if (err) {
+      return res.json({
+        code: "1007",
+        msg: "更新数据失败",
+        data: null,
+      });
+    }
+    //再次查询数据库获取最新的data数据
+    AccountModel.findById(id, (err, data) => {
+      if (err) {
+        return res.json({
+          code: "1006",
+          msg: "读取单条数据失败",
+          data: null,
+        });
+      }
+      res.json({
+        code: "0000",
+        msg: "更新成功",
+        data: data,
+      });
+    });
+  });
+});
+
+module.exports = router;
+```
+
+## 七、综合案例后端API接口服务
+
+所谓的API接口服务，就是后端服务器返回的结果是**json格式**的数据。这里是大事件项目开发的简单流程，具体的流程可以查看大事件项目文档。
+
+### 7.1 初始化项目
+
+1. 新建`api_server`文件夹作为项目根目录，执行初始化指令`npm init -y`。安装express，`npm i express@4.17.1`。编写`app.js`文件作为项目入口文件；
+2. 配置cors跨域,安装cors中间件`npm i cors@2.8.5`,然后在`app.js`文件中导入并配置cors中间件；
+3. 配置解析表单数据的中间件，解析表单格式为`application/x-www-from-urlencodeed`;
+
+`app.js`代码如下：
+
+```js
+//导入express
+const express = require("express");
+//导入cors中间件
+const cors = require("cors");
+
+//创建服务器实例
+const app = express();
+//将cors注册为全局中间件
+app.use(cors());
+//配置解析application/x-www-from-urlencodeed格式的表单数据
+app.use(express.urlencoded({ extended: false }));
+
+//启动服务器
+app.listen(3007, () => {
+  console.log("api server running at http://127.0.0.1:3007");
+});
+```
+
+### 7.2 初始化路由模块
+
+1. 在根目录下初始化**路由**相关的文件夹，`router`文件夹用于存放所有**路由模块**，`router_handler`文件夹用于存放**路由处理函数**;**路由模块只存放客户端请求与处理函数映射关系，路由处理函数模块才存放每个路由对应的处理函数**。
+
+2. 在路由模块下，新建`user.js`文件，作为用户的路由模块;
+
+   ```js
+   //用户路由模块
+   const express = require("express");
+   //导入用户处理函数对应的模块
+   const user_handler = require("../router_handler/user");
+   
+   //创建路由对象
+   const router = express.Router();
+   
+   //注册新用户,这里处理函数是被抽离出去了的
+   router.post("/reguser", user_handler.regUser);
+   
+   //登录
+   router.post("/login", user_handler.login);
+   
+   //将路由模块导出
+   module.exports = router;
+   ```
+
+3. 抽离用户路由模块中的处理函数,用于保证路由模块的纯粹性，在`router_handler`文件夹下创建`user.js`文件；
+
+   ```js
+   //注册新用户的处理函数
+   exports.regUser = (req, res) => {
+     res.send("注册成功");
+   };
+   
+   //注册新用户的处理函数
+   exports.login = (req, res) => {
+     res.send("登录成功");
+   };
+   ```
+
+4. 在`app.js`中导入并使用用户路由模块；
+
+   ![image-20261209165422685](./assets/image-20261209165422685.png)
+
+5. 在`postman`中测试路由，输入路径只要正确返回就说明路由配置成功。
+
+   ![image-20261209165511574](./assets/image-20261209165511574.png)
+
+### 7.3 配置数据库
+
+案例使用mysql数据库，创建表格直接使用mysql的可视化工具进行创建。
+
+1. 创建一个新的数据库`my_db_01`；
+
+2. 在`my_db_01`数据库下新建`ev_users`表,该表用于保存用户信息；
+
+   ![image-20261209170634465](./assets/image-20261209170634465.png)
+
+3. 选择`select rows limit 1000`查询表数据，自己创建一条用户数据，方便测试；
+
+4. 项目中安装mysql模块`npm i mysql@2.18.1`;
+
+5. 在项目根目录下新建db文件夹，并在该文件夹下创建`index.js`文件，在该文件中编写数据库连接内容；
+
+   ```js
+   //导入mysql模块
+   const mysql = require("mysql");
+   
+   //创建数据库的连接对象
+   const db = mysql.createPool({
+     host: "127.0.0.1",
+     user: "root",
+     password: "admin123",
+     database: "my_db_01",
+   });
+   
+   //导出db数据库连接对象
+   module.exports = db;
+   ```
+
+### 7.4 注册账户
+
+注册账户功能实现步骤：
+
+1. 检测表单数据是否合法；
+
+2. 检测用户名是否被占用，需查询数据库，使用提交的用户名，如果查出来就说明已经存在该用户名，注册失败；
+
+3. 对密码进行加密处理，使用`bcryptjs`对用户密码进行加密，该加密无法逆向破解，同一明文多次加密，每次加密结果不同，保证安全；
+
+   安装指令`npm i bcryptjs@2.4.3`,在`user.js`中导入，并使用`bcrypt.hashSync(明文密码，随机盐长度)`进行加密；
+
+4. 插入新用户；
+
+修改`user_handler`中的`user.js`文件,这里其实就是编写注册函数`regUser`的具体逻辑。
+
+```js
+//导入数据库操作模块
+const db = require("../db/index");
+
+//导入bcryptjs包进行加密
+const bcrypt = require("bcryptjs");
+
+//注册新用户的处理函数
+exports.regUser = (req, res) => {
+  //1.获取客户端提交到服务器的用户信息
+  const userInfo = req.body;
+  //   console.log(userInfo);
+  //2.对表单的数据进行合法性校验
+  if (!userInfo.username || !userInfo.password) {
+    //返回数据为json格式，status为1表示失败，data数据为空就可以省略不写
+    return res.send({ status: 1, message: "用户名或密码不合法" });
+  }
+
+  //3.定义SQL语句，查询用户名是否被占用
+  const sqlStr = "select * from ev_users where username=?";
+
+  db.query(sqlStr, userInfo.username, (err, results) => {
+    //执行sql语句失败
+    if (err) {
+      return res.send({ status: 1, message: err.message });
+    }
+    //判断用户名是否被占用
+    if (results.length > 0) {
+      return res.send({ status: 1, message: "用户名重复,请重新输入用户名" });
+    }
+
+    //4.调用方法对密码进行加密
+    userInfo.password = bcrypt.hashSync(userInfo.password, 10);
+    console.log(userInfo.password);
+
+    //5.插入用户信息
+    //定义插入用户信息的sql语句
+    const sql = "insert into ev_users set ?";
+    db.query(
+      sql,
+      { username: userInfo.username, password: userInfo.password },
+      (err, results) => {
+        //判断sql语句是否执行成功
+        if (err) return res.send({ status: 1, message: err.message });
+        //判断数据是否插入成功，影响数据库行数是否为1
+        if (results.affectedRows !== 1)
+          return res.send({ status: 1, message: "注册失败，请稍后再试" });
+        //注册用户成功
+        res.send({ status: 0, message: "注册用户成功" });
+      },
+    );
+  });
+};
+
+//注册新用户的处理函数
+exports.login = (req, res) => {
+  res.send("登录成功");
+};
+```
+
+### 7.5 代码优化
+
+优化一:在处理函数中多次调用`res.send()`向客户端响应处理结果，可手动封装一个`res.cc()`函数，将其挂载在全局中间件中方便后面代码调用。修改`app.js`代码，该中间件必须声明在所有路由之前。
+
+```js
+//导入express
+const express = require("express");
+//导入cors中间件
+const cors = require("cors");
+//导入用户路由模块
+const userRouter = require("./router/user");
+
+//创建服务器实例
+const app = express();
+//将cors注册为全局中间件
+app.use(cors());
+//配置解析application/x-www-from-urlencodeed格式的表单数据
+app.use(express.urlencoded({ extended: false }));
+
+//响应数据的全局中间件,必须声明在路由之前
+app.use(function (req, res, next) {
+  //status=0表示成功，1表示失败，默认设置status值为1，方便处理失败的情况
+  res.cc = function (err, status = 1) {
+    res.send({
+      //状态
+      status,
+      //状态描述，判断err是错误对象还是字符串
+      message: err instanceof Error ? err.message : err,
+    });
+  };
+  next();
+});
+
+//配置路由模块
+//配置用户路由
+app.use("/api", userRouter);
+
+//启动服务器
+app.listen(3007, () => {
+  console.log("api server running at http://127.0.0.1:3007");
+});
+```
+
+声明好后就可以修改处理函数中的send函数为cc函数。修改user_handler中的user.js文件
+
+```js
+//导入数据库操作模块
+const db = require("../db/index");
+
+//导入bcryptjs包进行加密
+const bcrypt = require("bcryptjs");
+
+//注册新用户的处理函数
+exports.regUser = (req, res) => {
+  //1.获取客户端提交到服务器的用户信息
+  const userInfo = req.body;
+  //   console.log(userInfo);
+  //2.对表单的数据进行合法性校验
+  if (!userInfo.username || !userInfo.password) {
+    //返回数据为json格式，status为1表示失败，data数据为空就可以省略不写
+    // return res.send({ status: 1, message: "用户名或密码不合法" });
+    //修改send为cc函数
+    return res.cc("用户名或密码不合法");
+  }
+
+  //3.定义SQL语句，查询用户名是否被占用
+  const sqlStr = "select * from ev_users where username=?";
+
+  db.query(sqlStr, userInfo.username, (err, results) => {
+    //执行sql语句失败
+    if (err) {
+      return res.cc(err);
+    }
+    //判断用户名是否被占用
+    if (results.length > 0) {
+      return res.cc("用户名重复，请使用其他用户名");
+    }
+
+    //4.调用方法对密码进行加密
+    userInfo.password = bcrypt.hashSync(userInfo.password, 10);
+    console.log(userInfo.password);
+
+    //5.插入用户信息
+    //定义插入用户信息的sql语句
+    const sql = "insert into ev_users set ?";
+    db.query(
+      sql,
+      { username: userInfo.username, password: userInfo.password },
+      (err, results) => {
+        //判断sql语句是否执行成功
+        if (err) return res.cc(err);
+        //判断数据是否插入成功，影响数据库行数是否为1
+        if (results.affectedRows !== 1) return res.cc("注册失败，请稍后再试");
+        //注册用户成功
+        // res.send({ status: 0, message: "注册用户成功" });
+        res.cc("注册用户成功", 0);
+      },
+    );
+  });
+};
+
+//注册新用户的处理函数
+exports.login = (req, res) => {
+  res.send("登录成功");
+};
+```
+
+
+
+优化二，表单数据验证使用`if...else`效率低、出错率高、维护性差，且全部逻辑都要自己写。可使用第三方数据验证包`joi`来完成验证。
+
+> 表单数据验证的原则：前端验证为辅，后端验证为主，**后端永远不要相信前端提交过来的任何数据**。
+
+第三方包表单验证流程：
+
+1. 安装第三方包`joi`,用于为表单中的携带的每个数据项**定义验证规则**，安装指令`npm install joi@17.4.0`;
+
+2. 安装第三方中间件`@escook/express-joi`,用于实现自动对表单数据进行验证的功能，**安装指令**：`npm i @escook/express-joi`。要使用该包必须先安装`joi`才能有效。官方文档中使用案例如下：
+
+   ```js
+   const express = require('express')
+   const app = express()
+   // 导入 Joi 来定义验证规则
+   const Joi = require('joi')
+   // 1. 导入 @escook/express-joi
+   const expressJoi = require('@escook/express-joi')
+   
+   // 解析 x-www-form-urlencoded 格式的表单数据
+   app.use(express.urlencoded({ extended: false }))
+   
+   // 2. 定义验证规则
+   // 注意：如果客户端提交的某些参数项未在 schema 中定义，
+   // 此时，这些多余的参数项默认会被忽略掉
+   const userSchema = {
+     // 2.1 校验 req.body 中的数据
+     body: {
+       username: Joi.string().alphanum().min(3).max(12).required(),
+       password: Joi.string()
+         .pattern(/^[\S]{6,15}$/)
+         .required(),
+       repassword: Joi.ref('password')
+     },
+     // 2.2 校验 req.query 中的数据
+     query: {
+       name: Joi.string().alphanum().min(3).required(),
+       age: Joi.number().integer().min(1).max(100).required()
+     },
+     // 2.3 校验 req.params 中的数据
+     params: {
+       id: Joi.number().integer().min(0).required()
+     }
+   }
+   
+   // 3. 在路由中通过 expressJoi(userSchema) 的方式
+   //    调用中间件进行参数验证
+   app.post('/adduser/:id', expressJoi(userSchema), function (req, res) {
+     const body = req.body
+     res.send(body)
+   })
+   
+   // 4.1 错误级别中间件
+   app.use(function (err, req, res, next) {
+     // 4.1 Joi 参数校验失败
+     if (err instanceof Joi.ValidationError) {
+       return res.send({
+         status: 1,
+         message: err.message
+       })
+     }
+     // 4.2 未知错误
+     res.send({
+       status: 1,
+       message: err.message
+     })
+   })
+   
+   // 调用 app.listen 方法，指定端口号并启动web服务器
+   app.listen(3001, function () {
+     console.log('Express server running at http://127.0.0.1:3001')
+   })
+   ```
+
+3. 根目录下新建文件夹`schema`,然后在该文件夹中创建`user.js`文件定义**用户信息验证规则模块**，并初始化如下代码：
+
+   ```js
+   // 导入 joi 来定义验证规则的包
+   const joi = require("joi");
+   
+   // 定义用户名和密码的验证规则
+   /*
+    * string()表示值必须是字符串
+    * alphanum()表示值只能包含a-zA-Z0-9的字符串
+    * min(length)最小长度
+    * max(length)最大长度
+    * required()表示值是必填项，不能为undefined
+    * pattern(正则表单式)值必须符合正则表达式的规则
+    * 
+   */
+   const username = joi.string().alphanum().min(1).max(10).required();
+   const password = joi.string().pattern(/^[\S]{6,12}$/).required();
+   
+   //定义验证注册和登录表单数据的规则对象，并导出
+   exports.reg_login_schema = {
+     //表单数据是在body中的
+     body: {
+       //前面是body中的属性名，后面是规则变量，同名可简写
+       username: username,
+       password,
+     },
+   };
+   ```
+
+4. 修改**路由模块**中的`user.js`文件,添加后就可以删除之前在路由函数中自己的if...else验证内容。
+
+   ```js
+   //用户路由模块
+   const express = require("express");
+   //导入用户处理函数对应的模块
+   const user_handler = require("../router_handler/user");
+   //1.导入验证数据的中间件
+   const expressJoi = require("@escook/express-joi");
+   //2.导入需要的验证规则对象
+   const { reg_login_schema } = require("../schema/user");
+   
+   //创建路由对象
+   const router = express.Router();
+   
+   //注册新用户
+   //3.使用验证规则的中间件，验证成功执行路由函数，失败则抛出错误需要使用全局错误中间件捕获
+   router.post("/reguser", expressJoi(reg_login_schema), user_handler.regUser);
+   
+   //登录数据与注册一样，因此验证规则可以使用同一个
+   router.post("/login", expressJoi(reg_login_schema),user_handler.login);
+   
+   //将路由模块导出
+   module.exports = router;
+   ```
+
+5. `app.js`中添加全局错误中间件
+
+   ```js
+   //导入joi
+   const joi = require("joi");
+   //...中间其他内容省略
+   //定义全局错误级别中间件
+   app.use((err, req, res, next) => {
+     //验证失败的错误捕获，必须return,否则会连续调用两次res.cc
+     if (err instanceof joi.ValidationError) return res.cc(err);
+     //未知错误
+     res.cc(err);
+   });
+   ```
+
+### 7.6 登录账户
+
+登录账户功能实现步骤：
+
+1. 检测表单数据是否合法，代码优化时已经写了；
+
+2. 根据用户名查询用户的数据；
+
+3. 利用查询的数据判断用户输入的密码是否正确，使用方法`bcrypt.compareSync(提交的密码，数据库的密码)`进行验证；
+
+4. **生成JWT的Token字符串**，生成的Token字符串必须要剔除出**密码**和**头像**内容；生成token使用`jsonwebtoken`包，
+   + 安装指令：`npm i jsonwebtoken@8.5.1`;
+   
+   + 在根目录下创建`config.js`文件，配置向外共享的加密与还原token的`jwtSercetKey`密钥字符串；
+   
+     ```js
+     //全局的配置文件
+     module.exports = {
+       //加密与解密token的密钥
+       jwtSecretKey: "mykey ^_^",
+       //token有效时间10小时
+       expiresIn: "10h",
+     };
+     ```
+   
+   + 使用ES6语法快速剔除密码和头像数据，并使用sign方法进行token生成；
+   
+   + 最后向客户端返回进行字符串拼接后token`'Bearer '+token字符串`；
+   
+   `user.js`文件内容如下：
+   
+   ```js
+   //导入数据库操作模块
+   const db = require("../db/index");
+   //导入bcryptjs包进行加密
+   const bcrypt = require("bcryptjs");
+   //导入生成token的包
+   const jwt = require("jsonwebtoken");
+   //导入密钥配置文件
+   const config = require("../config");
+   
+   //注册新用户的处理函数
+   exports.regUser = (req, res) => {
+     //1.获取客户端提交到服务器的用户信息
+     const userInfo = req.body;
+   
+     //2.定义SQL语句，查询用户名是否被占用
+     const sqlStr = "select * from ev_users where username=?";
+   
+     db.query(sqlStr, userInfo.username, (err, results) => {
+       //执行sql语句失败
+       if (err) {
+         return res.cc(err);
+       }
+       //判断用户名是否被占用
+       if (results.length > 0) {
+         return res.cc("用户名重复，请使用其他用户名");
+       }
+   
+       //3.调用方法对密码进行加密
+       userInfo.password = bcrypt.hashSync(userInfo.password, 10);
+       console.log(userInfo.password);
+   
+       //4.插入用户信息
+       //定义插入用户信息的sql语句
+       const sql = "insert into ev_users set ?";
+       db.query(
+         sql,
+         { username: userInfo.username, password: userInfo.password },
+         (err, results) => {
+           //判断sql语句是否执行成功
+           if (err) return res.cc(err);
+           //判断数据是否插入成功，影响数据库行数是否为1
+           if (results.affectedRows !== 1) return res.cc("注册失败，请稍后再试");
+           //注册用户成功
+           // res.send({ status: 0, message: "注册用户成功" });
+           res.cc("注册用户成功", 0);
+         },
+       );
+     });
+   };
+   
+   //注册新用户的处理函数
+   exports.login = (req, res) => {
+     //1.接收表单数据
+     const userInfo = req.body;
+     //2.定义SQL语句
+     const sql = "select * from ev_users where username=?";
+     //3.执行SQL语句，根据用户名查询用户信息
+     db.query(sql, userInfo.username, (err, results) => {
+       //执行SQL语句失败
+       if (err) return res.cc(err);
+       //执行SQL语句成功，但获取到的数据条数不等于1，也算失败
+       if (results.length !== 1) return res.cc("登录失败");
+   
+       //4.验证密码是否正确使用compareSync方法，第一个参数是用户提交的密码，第二个参数是数据库中加密的密码
+       const compareResult = bcrypt.compareSync(
+         userInfo.password,
+         results[0].password,
+       );
+       if (!compareResult) return res.cc("密码错误，登录失败");
+   
+       //5.登录成功，生成Token字符串
+       //获取用户信息，剔除敏感的密码与头像内容
+       const user = { ...results[0], password: "", user_pic: "" };
+       //对用户信息进行加密
+       const tokenStr = jwt.sign(user, config.jwtSecretKey, {
+         expiresIn: config.expiresIn,
+       });
+       //响应数据
+       res.send({
+         status: 0,
+         message: "登录成功",
+         //注意前缀后面一定有个空格
+         token: "Bearer " + tokenStr,
+       });
+     });
+   };
+   ```
+   
+5. **解析token**，使用中间件`express-jwt`完成，安装指令为`npm i express-jwt@5.3.3`。安装完成后只需在`app.js`文件注册路由前`res.cc`函数后配置全局解析token的中间件即可。最后再在错误处理中间件中添加处理token错误的判断即可。
+
+   ```js
+   //导入express
+   const express = require("express");
+   //导入cors中间件
+   const cors = require("cors");
+   //导入用户路由模块
+   const userRouter = require("./router/user");
+   //导入joi
+   const joi = require("joi");
+   //导入解析token的包与配置文件
+   const expressJWT = require("express-jwt");
+   const config = require("./config");
+   
+   //创建服务器实例
+   const app = express();
+   
+   //将cors注册为全局中间件
+   app.use(cors());
+   //配置解析application/x-www-from-urlencodeed格式的表单数据
+   app.use(express.urlencoded({ extended: false }));
+   
+   //响应数据的全局中间件
+   app.use(function (req, res, next) {
+     //status=0表示成功，1表示失败，默认设置status值为1，方便处理失败的情况
+     res.cc = function (err, status = 1) {
+       res.send({
+         //状态
+         status,
+         //状态描述，判断err是错误对象还是字符串
+         message: err instanceof Error ? err.message : err,
+       });
+     };
+     next();
+   });
+   
+   //解析token，排除以api开头的路由，必须放在res.cc配置之后，路由配置之前
+   app.use(expressJWT({ secret: config.jwtSecretKey }).unless({ path: [/^\/api\//] }));
+   
+   //配置路由模块
+   //配置用户路由
+   app.use("/api", userRouter);
+   
+   //定义全局错误级别中间件
+   app.use((err, req, res, next) => {
+     //验证失败的错误捕获
+     if (err instanceof joi.ValidationError) return res.cc(err);
+     //解析token失败的错误捕获
+     if (err.name === "UnauthorizedError") return res.cc("身份认证失败");
+     //未知错误
+     res.cc(err);
+   });
+   //启动服务器
+   app.listen(3007, () => {
+     console.log("api server running at http://127.0.0.1:3007");
+   })
+   ```
+
+### 7.7 个人中心
+
+#### 7.7.1 获取用户基本信息
+
+请求URL:`/my/userinfo`,请求方式:`GET`,其实现步骤：
+
+1. 初始化**路由**模块，创建文件`/router/userinfo.js`,其代码如下：
+
+   ```js
+   //导入express
+   const express = require("express");
+   //导入路由处理函数模块
+   const userinfo_handler = require("../router_handler/userinfo");
+   
+   //创建路由对象
+   const router = express.Router();
+   
+   //获取用户基本信息的路由
+   router.get("/userinfo", userinfo_handler.getUserInfo);
+   
+   //导入路由对象
+   module.exports = router;
+   ```
+
+   编写好后记得在app.js导入userinfo模块
+
+   ```js
+   //导入个人中心模块
+   const userinfoRouter = require("./router/userinfo");
+   //配置个人中心路由
+   app.use("/my", userinfoRouter);
+   ```
+
+2. 初始化**路由处理函数**模块，创建文件`/router_handler/userinfo.js`,其初始代码如下
+
+   ```js
+   exports.getUserInfo = (req, res) => {
+     res.send("aaa");
+   };
+   ```
+
+3. 获取用户的基本信息,
+
+   + 导入数据库操作模块，
+   + 定义SQL语句
+   + 调用db.query执行SQL语句
+
+   ```js
+   //导入数据库操作模块
+   const db = require("../db/index");
+   
+   //获取用户基本信息的处理函数
+   exports.getUserInfo = (req, res) => {
+     //定义查询用户信息的SQL语句,这里写出每个字段名一是保证字段名称，二是排除密码password字段
+     const sql = "select id,username,nickname,email,user_pic from ev_users where id=?";
+     //调用db.query()执行SQL语句,该接口是需要身份认证的，
+     //使用的express-jwt插件只要解析token成功，就会在req上挂载一个user属性保存用户信息,新版本的插件可能属性名变为了auth
+     db.query(sql, req.user.id, (err, results) => {
+       //执行SQL失败
+       if (err) return res.cc(err);
+       //执行SQL成功，但是查询的结果可能为空
+       if (results.length !== 1) return res.cc("获取用户信息失败！");
+       //用户信息获取成功,并返回获得的用户信息
+       res.send({
+         status: 0,
+         message: "获取用户信息成功",
+         data: results[0],
+       });
+     });
+   };
+   ```
+
+#### 7.7.2 更新用户基本信息
+
+请求URL:`/my/userinfo`,请求方式:`POST`,其实现步骤：
+
+1. 验证表单数据,在之前的规则文件`/schema/user.js`，定义`id`、`nickname`、`email`的规则,并导入验证规则对象`update_userinfo_schema`；
+
+   ```js
+   // 导入 joi 来定义验证规则的包
+   const joi = require("joi");
+   
+   // 定义用户名和密码的验证规则
+   /*
+    * string()表示值必须是字符串
+    * alphanum()表示值只能包含a-zA-Z0-9的字符串
+    * min(length)最小长度
+    * max(length)最大长度
+    * required()表示值是必填项，不能为undefined
+    * pattern(正则表单式)值必须符合正则表达式的规则
+    *
+    */
+   const username = joi.string().alphanum().min(1).max(10).required();
+   const password = joi
+     .string()
+     .pattern(/^[\S]{6,12}$/)
+     .required();
+   
+   //定义id,nickname,email的验证规则，其中email要使用163邮箱测试，qq不行
+   const id = joi.number().integer().min(1).required();
+   const nickname = joi.string().required();
+   const user_email = joi.string().email().required();
+   
+   //定义验证注册和登录表单数据的规则对象，并导出
+   exports.reg_login_schema = {
+     //表单数据是在body中的
+     body: {
+       //前面是body中的属性名，后面是规则变量，同名可简写
+       username: username,
+       password,
+     },
+   };
+   
+   //验证规则对象-更新用户基本信息
+   exports.update_userinfo_schema = {
+     //需要对req.body里面的数据进行验证
+     body: {
+       id,
+       nickname,
+       email: user_email,
+     },
+   };
+   ```
+
+2. 定义路由和处理函数，`userinfo.js`文件中新增更新路由规则，定义更新路由的处理函数`updateUserInfo`,导入验证规则；
+
+   ```js
+   //导入express
+   const express = require("express");
+   //导入路由处理函数模块
+   const userinfo_handler = require("../router_handler/userinfo");
+   //导入验证数据的中间件
+   const expressJoi = require("@escook/express-joi");
+   //导入验证规则对象
+   const { update_userinfo_schema } = require("../schema/user");
+   
+   //创建路由对象
+   const router = express.Router();
+   
+   //获取用户基本信息的路由
+   router.get("/userinfo", userinfo_handler.getUserInfo);
+   
+   //更新用户的基本信息,配置验证规则中间件
+   router.post("/userinfo",expressJoi(update_userinfo_schema),userinfo_handler.updateUserInfo);
+   
+   //导入路由对象
+   module.exports = router;
+   ```
+
+3. 实现更新用户基本信息的功能
+
+   + 导入数据库操作模块，
+   + 定义SQL语句，
+   + 调用db.query执行SQL语句并传参
+
+   ```js
+   //导入数据库操作模块
+   const db = require("../db/index");
+   
+   //获取用户基本信息的处理函数
+   exports.getUserInfo = (req, res) => {
+     //定义查询用户信息的SQL语句,这里写出每个字段名一是保证字段名称，二是排除密码字段
+     const sql =
+       "select id,username,nickname,email,user_pic from ev_users where id=?";
+     //调用db.query()执行SQL语句,该接口是需要身份认证的，
+     //使用的express-jwt插件只要解析token成功，就会在req上挂载一个user属性保存用户信息,新版本的插件可能属性名变为了auth
+     db.query(sql, req.user.id, (err, results) => {
+       //执行SQL失败
+       if (err) return res.cc(err);
+       //执行SQL成功，但是查询的结果可能为空
+       if (results.length !== 1) return res.cc("获取用户信息失败！");
+       //用户信息获取成功
+       res.send({
+         status: 0,
+         message: "获取用户信息成功",
+         data: results[0],
+       });
+     });
+   };
+   
+   //更新用户基本信息的处理函数
+   exports.updateUserInfo = (req, res) => {
+     //定义SQL语句
+     const sql = "update ev_users set ? where id=?";
+     //调用db.query并传递参数
+     db.query(sql, [req.body, req.body.id], (err, results) => {
+       //执行SQL语句失败
+       if (err) return res.cc(err);
+       //执行SQL语句成功，但影响行数不等于1
+       if (results.affectedRows !== 1) return res.cc("更新用户基本信息失败！");
+       //更新成功
+       res.cc("更新用户信息成功", 0);
+     });
+   };
+   ```
+
+#### 7.7.3 重置密码
+
+请求URL:`/my/updatepwd`,请求方式:`POST`,其实现步骤：
+
+1. 定义路由与处理函数，写在`router/userinfo.js`中；
+
+   ```js
+   //导入express
+   const express = require("express");
+   //导入路由处理函数模块
+   const userinfo_handler = require("../router_handler/userinfo");
+   //导入验证数据的中间件
+   const expressJoi = require("@escook/express-joi");
+   //导入验证规则对象
+   const { update_userinfo_schema,update_password_schema} = require("../schema/user");
+   
+   //创建路由对象
+   const router = express.Router();
+   
+   //获取用户基本信息的路由
+   router.get("/userinfo", userinfo_handler.getUserInfo);
+   
+   //更新用户的基本信息,配置验证规则中间件
+   router.post("/userinfo", expressJoi(update_userinfo_schema), userinfo_handler.updateUserInfo);
+   
+   //重置密码
+   router.post("/updatepwd", expressJoi(update_password_schema), userinfo_handler.updatePassword);
+   
+   //导入路由对象
+   module.exports = router;
+   ```
+
+2. 验证表单数据,验证思路是旧密码与新密码，必须符合密码的验证规则，并且**新密码与旧密码不一样**，规则依然写在`/schema/user.js`；
+
+   ```js
+   // 导入 joi 来定义验证规则的包
+   const joi = require("joi");
+   
+   // 定义用户名和密码的验证规则
+   /*
+    * string()表示值必须是字符串
+    * alphanum()表示值只能包含a-zA-Z0-9的字符串
+    * min(length)最小长度
+    * max(length)最大长度
+    * required()表示值是必填项，不能为undefined
+    * pattern(正则表单式)值必须符合正则表达式的规则
+    *
+    */
+   const username = joi.string().alphanum().min(1).max(10).required();
+   const password = joi
+     .string()
+     .pattern(/^[\S]{6,12}$/)
+     .required();
+   
+   //定义id,nickname,email的验证规则,
+   const id = joi.number().integer().min(1).required();
+   const nickname = joi.string().required();
+   const user_email = joi.string().email().required();
+   
+   //定义验证注册和登录表单数据的规则对象，并导出
+   exports.reg_login_schema = {
+     //表单数据是在body中的
+     body: {
+       //前面是body中的属性名，后面是规则变量，同名可简写
+       username: username,
+       password,
+     },
+   };
+   
+   //验证规则对象-更新用户基本信息
+   exports.update_userinfo_schema = {
+     //需要对req.body里面的数据进行验证
+     body: {
+       id,
+       nickname,
+       email: user_email,
+     },
+   };
+   
+   //验证规则对象-更新密码
+   exports.update_password_schema = {
+     body: {
+       //旧密码使用之前的密码规则
+       oldPwd: password,
+       //1.joi.ref('oldPwd')表示新值newPwd与旧值保持一致
+       //2.joi.not表示取反，一起用就表示新值与旧值不一样
+       //3.concat用于合并joi.not(joi.ref('oldPwd'))和password两条验证规则
+       newPwd: joi.not(joi.ref("oldPwd")).concat(password),
+     },
+   };
+   ```
+
+3. 实现重置密码的功能：
+
+   1. 根据id查询用户是否存在；
+   2. 判断提交的旧密码是否正确；
+   3. 对新密码进行`bcrypt`加密后，再更新到数据库中；
+
+   ```js
+   //导入数据库操作模块
+   const db = require("../db/index");
+   //导入处理密码的模块
+   const bcrypt = require("bcryptjs");
+   
+   //获取用户基本信息的处理函数
+   exports.getUserInfo = (req, res) => {
+     //定义查询用户信息的SQL语句,这里写出每个字段名一是保证字段名称，二是排除密码字段
+     const sql =
+       "select id,username,nickname,email,user_pic from ev_users where id=?";
+     //调用db.query()执行SQL语句,该接口是需要身份认证的，
+     //使用的express-jwt插件只要解析token成功，就会在req上挂载一个user属性保存用户信息,新版本的插件可能属性名变为了auth
+     db.query(sql, req.user.id, (err, results) => {
+       //执行SQL失败
+       if (err) return res.cc(err);
+       //执行SQL成功，但是查询的结果可能为空
+       if (results.length !== 1) return res.cc("获取用户信息失败！");
+       //用户信息获取成功
+       res.send({
+         status: 0,
+         message: "获取用户信息成功",
+         data: results[0],
+       });
+     });
+   };
+   
+   //更新用户基本信息的处理函数
+   exports.updateUserInfo = (req, res) => {
+     //定义SQL语句
+     const sql = "update ev_users set ? where id=?";
+     //调用db.query并传递参数
+     db.query(sql, [req.body, req.body.id], (err, results) => {
+       //执行SQL语句失败
+       if (err) return res.cc(err);
+       //执行SQL语句成功，但影响行数不等于1
+       if (results.affectedRows !== 1) return res.cc("更新用户基本信息失败！");
+       //更新成功
+       res.cc("更新用户信息成功", 0);
+     });
+   };
+   
+   //更新用户密码的处理函数
+   exports.updatePassword = (req, res) => {
+     //1.根据id查询用户的信息
+     const selectSql = "select * from ev_users where id=?";
+     db.query(selectSql, req.user.id, (err, results) => {
+       //执行SQL失败
+       if (err) return res.cc(err);
+       //判断结果是否存在
+       if (results.length !== 1) return res.cc("用户不存在");
+       //2.判断用户输入旧密码是否与数据库是否一致
+       const compareResult = bcrypt.compareSync(
+         req.body.oldPwd,
+         results[0].password,
+       );
+       if (!compareResult) return res.cc("旧密码错误！");
+   
+       //3.更新数据库密码
+       const sql = "update ev_users set password=? where id=?";
+       //加密密码
+       const newPwd = bcrypt.hashSync(req.body.newPwd, 10);
+       db.query(sql, [newPwd, req.user.id], (err, results) => {
+         //执行SQL语句失败
+         if (err) return res.cc(err);
+         //判断影响的行数
+         if (results.affectedRows !== 1) return res.cc("更新密码失败！");
+         //更新密码成功
+         res.cc("更新密码成功", 0);
+       });
+     });
+   };
+   ```
+
+
+#### 7.7.4 更换头像
+
+请求URL:`/my/update/avatar`,请求方式:`POST`,`avatar`是必选参数，格式是**base64字符串**，其实现步骤：
+
+1. 定义路由和处理函数，处理函数名`updateAvator`；
+
+   ```js
+   //导入express
+   const express = require("express");
+   //导入路由处理函数模块
+   const userinfo_handler = require("../router_handler/userinfo");
+   //导入验证数据的中间件
+   const expressJoi = require("@escook/express-joi");
+   //导入验证规则对象
+   const {
+     update_userinfo_schema,
+     update_password_schema,
+     update_avatar_schema,
+   } = require("../schema/user");
+   
+   //创建路由对象
+   const router = express.Router();
+   
+   //获取用户基本信息的路由
+   router.get("/userinfo", userinfo_handler.getUserInfo);
+   
+   //更新用户的基本信息,配置验证规则中间件
+   router.post(
+     "/userinfo",
+     expressJoi(update_userinfo_schema),
+     userinfo_handler.updateUserInfo,
+   );
+   
+   //重置密码
+   router.post(
+     "/updatepwd",
+     expressJoi(update_password_schema),
+     userinfo_handler.updatePassword,
+   );
+   
+   //更新用户头像路由
+   router.post(
+     "/update/avatar",
+     expressJoi(update_avatar_schema),
+     userinfo_handler.updateAvatar,
+   );
+   
+   //导入路由对象
+   module.exports = router;
+   ```
+
+2. 验证表单数据,定义`avatar`验证规则，规则依然写在`/schema/user.js`,规则对象`update_avatar_schema`；
+
+   ```js
+   // 导入 joi 来定义验证规则的包
+   const joi = require("joi");
+   
+   // 定义用户名和密码的验证规则
+   /*
+    * string()表示值必须是字符串
+    * alphanum()表示值只能包含a-zA-Z0-9的字符串
+    * min(length)最小长度
+    * max(length)最大长度
+    * required()表示值是必填项，不能为undefined
+    * pattern(正则表单式)值必须符合正则表达式的规则
+    *
+    */
+   const username = joi.string().alphanum().min(1).max(10).required();
+   const password = joi
+     .string()
+     .pattern(/^[\S]{6,12}$/)
+     .required();
+   
+   //定义id,nickname,email的验证规则,
+   const id = joi.number().integer().min(1).required();
+   const nickname = joi.string().required();
+   const user_email = joi.string().email().required();
+   //定义avatar头像验证规则
+   //dataUri是指base64格式的字符串：data:image/png;base64,VE9PTUFOWVNFQ1JFVFM=
+   const avatar = joi.string().dataUri().required();
+   
+   //定义验证注册和登录表单数据的规则对象，并导出
+   exports.reg_login_schema = {
+     //表单数据是在body中的
+     body: {
+       //前面是body中的属性名，后面是规则变量，同名可简写
+       username: username,
+       password,
+     },
+   };
+   
+   //验证规则对象-更新用户基本信息
+   exports.update_userinfo_schema = {
+     //需要对req.body里面的数据进行验证
+     body: {
+       id,
+       nickname,
+       email: user_email,
+     },
+   };
+   
+   //验证规则对象-更新密码
+   exports.update_password_schema = {
+     body: {
+       //旧密码使用之前的密码规则
+       oldPwd: password,
+       //1.joi.ref('oldPwd')表示新值newPwd与旧值保持一致
+       //2.joi.not表示取反，一起用就表示新值与旧值不一样
+       //3.concat用于合并joi.not(joi.ref('oldPwd'))和password两条验证规则
+       newPwd: joi.not(joi.ref("oldPwd")).concat(password),
+     },
+   };
+   
+   //验证规则对象-更新头像
+   exports.update_avatar_schema = {
+     body: {
+       avatar,
+     },
+   };
+   ```
+
+3. 实现更新用户头像的功能:
+
+   1. 定义更新用户头像的SQL语句；
+   2. 调用db.query执行SQL语句更新对应的用户头像
+
+   ```js
+   //导入数据库操作模块
+   const db = require("../db/index");
+   //导入处理密码的模块
+   const bcrypt = require("bcryptjs");
+   
+   //获取用户基本信息的处理函数
+   exports.getUserInfo = (req, res) => {
+     //定义查询用户信息的SQL语句,这里写出每个字段名一是保证字段名称，二是排除密码字段
+     const sql =
+       "select id,username,nickname,email,user_pic from ev_users where id=?";
+     //调用db.query()执行SQL语句,该接口是需要身份认证的，
+     //使用的express-jwt插件只要解析token成功，就会在req上挂载一个user属性保存用户信息,新版本的插件可能属性名变为了auth
+     db.query(sql, req.user.id, (err, results) => {
+       //执行SQL失败
+       if (err) return res.cc(err);
+       //执行SQL成功，但是查询的结果可能为空
+       if (results.length !== 1) return res.cc("获取用户信息失败！");
+       //用户信息获取成功
+       res.send({
+         status: 0,
+         message: "获取用户信息成功",
+         data: results[0],
+       });
+     });
+   };
+   
+   //更新用户基本信息的处理函数
+   exports.updateUserInfo = (req, res) => {
+     //定义SQL语句
+     const sql = "update ev_users set ? where id=?";
+     //调用db.query并传递参数
+     db.query(sql, [req.body, req.body.id], (err, results) => {
+       //执行SQL语句失败
+       if (err) return res.cc(err);
+       //执行SQL语句成功，但影响行数不等于1
+       if (results.affectedRows !== 1) return res.cc("更新用户基本信息失败！");
+       //更新成功
+       res.cc("更新用户信息成功", 0);
+     });
+   };
+   
+   //更新用户密码的处理函数
+   exports.updatePassword = (req, res) => {
+     //1.根据id查询用户的信息
+     const selectSql = "select * from ev_users where id=?";
+     db.query(selectSql, req.user.id, (err, results) => {
+       //执行SQL失败
+       if (err) return res.cc(err);
+       //判断结果是否存在
+       if (results.length !== 1) return res.cc("用户不存在");
+       //2.判断用户输入旧密码是否与数据库是否一致
+       const compareResult = bcrypt.compareSync(
+         req.body.oldPwd,
+         results[0].password,
+       );
+       if (!compareResult) return res.cc("旧密码错误！");
+   
+       //3.更新数据库密码
+       const sql = "update ev_users set password=? where id=?";
+       //加密密码
+       const newPwd = bcrypt.hashSync(req.body.newPwd, 10);
+       db.query(sql, [newPwd, req.user.id], (err, results) => {
+         //执行SQL语句失败
+         if (err) return res.cc(err);
+         //判断影响的行数
+         if (results.affectedRows !== 1) return res.cc("更新密码失败！");
+         //更新密码成功
+         res.cc("更新密码成功", 0);
+       });
+     });
+   };
+   
+   //更新用户头像的处理函数
+   exports.updateAvatar = (req, res) => {
+     const sql = "update ev_users set user_pic=? where id=?";
+     db.query(sql, [req.body.avatar, req.user.id], (err, results) => {
+       if (err) res.cc(err);
+       if (results.affectedRows !== 1) return res.cc("更新头像失败！");
+       return res.cc("更新头像成功！", 0);
+     });
+   };
+   ```
+
+### 7.8 文章分类管理
+
+数据库中文章分类数据表`ev_article_cate`创建，然后插入两条数据方便后面测试
+
+![image-20261211180714881](./assets/image-20261211180714881.png)
+
+开发文章分类的功能的基本流程跟之前的个人中心差不多，这里就不写详细步骤了，直接说明功能与对应的路由就行：
+
+1. **获取文章分类列表**，路由是：`/my/article/cates`,请求类型`GET`;
+2. **新增文章分类**，路由是：`/my/article/addcates`,请求类型`POST`;
+3. **根据id删除文章分类**，路由是：`/my/article/deletecate/:id`,请求类型`GET`,`:id`是动态参数;
+4. **根据id获取文章分类**，路由是：`/my/article/cates/:id`,请求类型`GET`;
+5. **根据id更新文章分类**，路由是：`/my/article/updatecate`,请求类型`POST`。
+
+创建文章分类路由文件，`/router/artcate.js`
+
+```js
+//文章分类路由模块
+const express = require("express");
+
+//导入用户处理函数对应的模块
+const artcate_handler = require("../router_handler/artcate");
+//导入验证数据的中间件
+const expressJoi = require("@escook/express-joi");
+//导入需要的验证规则对象
+const {
+  add_cate_schema,
+  delete_cate_schema,
+  get_cate_schema,
+  update_cate_schema,
+} = require("../schema/artcate");
+
+//创建路由对象
+const router = express.Router();
+
+//1.获取文章分类列表的路由
+router.get("/cates", artcate_handler.getArtCates);
+
+//2.获取文章分类列表的路由
+router.post(
+  "/addcates",
+  expressJoi(add_cate_schema),
+  artcate_handler.addArtCate,
+);
+
+//3.根据id删除文章分类的路由 案例请求路径为 /my/article/deletecate/11
+router.get(
+  "/deletecate/:id",
+  expressJoi(delete_cate_schema),
+  artcate_handler.deleteArtCateById,
+);
+
+//4.根据id获取文章分类的路由
+router.get(
+  "/cates/:id",
+  expressJoi(get_cate_schema),
+  artcate_handler.getArtCateById,
+);
+
+//5.根据id更新文章分类的路由
+router.post(
+  "/updatecate",
+  expressJoi(update_cate_schema),
+  artcate_handler.updateArtCateById,
+);
+
+//将路由模块导出
+module.exports = router;
+```
+
+在`app.js`中导入并使用文章分类路由
+
+```js
+//导入文章分类路由模块
+const artCateRouter = require("./router/artcate");
+//中间内容省略....
+//配置文章分类路由
+app.use("/my/article", artCateRouter);
+```
+
+编写路由处理函数模块文件，`/router_handler/artcate.js`
+
+```js
+//导入数据库操作模块
+const db = require("../db/index");
+
+//1.获取文章分类列表数据的处理函数
+exports.getArtCates = (req, res) => {
+  //定义查询分类列表数据的SQL语句
+  const sql = "select * from ev_article_cate where is_delete=0 order by id asc";
+
+  //调用db.query执行SQL语句
+  db.query(sql, (err, results) => {
+    if (err) return res.cc(err);
+    res.send({
+      stauts: 0,
+      message: "获取文章分类数据成功！",
+      data: results,
+    });
+  });
+};
+
+//2.新增文章分类数据的处理函数
+exports.addArtCate = (req, res) => {
+  //验证分类名称与分类别名是否被占用
+  const querySql = "select *  from ev_article_cate where name=? or alias=?";
+
+  db.query(querySql, [req.body.name, req.body.alias], (err, results) => {
+    if (err) return res.cc(err);
+
+    //分类名称与分类别名被占用的四种情况
+    if (results.length === 2)
+      return res.cc("分类名称与别名都被占用，请更换后重试");
+    if (
+      results.length === 1 &&
+      results[0].name === req.body.name &&
+      results[0].alias === req.body.alias
+    )
+      return res.cc("分类名称与别名都被占用，请更换后重试");
+    if (results.length === 1 && results[0].name === req.body.name)
+      return res.cc("分类名称被占用，请更换分类名");
+    if (results.length === 1 && results[0].alias === req.body.alias)
+      return res.cc("分类别名被占用，请更换分类别名");
+
+    //新增文章分类
+    const sql = "insert into ev_article_cate set ?";
+    db.query(sql, req.body, (err, results) => {
+      if (err) return res.cc(err);
+      if (results.affectedRows !== 1) return res.cc("新增文章分类失败！");
+      //新增文章成功
+      res.cc("新增文章分类成功！", 0);
+    });
+  });
+};
+
+//3.根据id删除文章分类数据的处理函数
+exports.deleteArtCateById = (req, res) => {
+  //不执行delete语句而是使用更新字段方式实现标记删除
+  const sql = "update ev_article_cate set is_delete=1 where id=?";
+  db.query(sql, req.params.id, (err, results) => {
+    if (err) return res.cc(err);
+    if (results.affectedRows !== 1) return res.cc("删除文章分类失败！");
+    //删除文章分类成功
+    res.cc("删除文章分类成功", 0);
+  });
+};
+
+//4.根据id获取文章分类数据的处理函数
+exports.getArtCateById = (req, res) => {
+  const sql = "select * from ev_article_cate where id=?";
+  db.query(sql, req.params.id, (err, results) => {
+    if (err) return res.cc(err);
+    if (results.length !== 1) return res.cc("获取文章分类数据失败！");
+    //获取成功
+    res.send({
+      status: 0,
+      message: "获取文章分类数据成功",
+      data: results[0],
+    });
+  });
+};
+
+//5.根据id更新文章分类数据的处理函数
+exports.updateArtCateById = (req, res) => {
+  //注意SQL语句要排除自身，隐藏才有条件id不等于
+  const querySql =
+    "select * from ev_article_cate where id<>? and (name=? or alias=?)";
+  db.query(
+    querySql,
+    [req.body.id, req.body.name, req.body.alias],
+    (err, results) => {
+      if (err) return res.cc(err);
+
+      //分类名称与分类别名被占用的四种情况
+      if (results.length === 2)
+        return res.cc("分类名称与别名都被占用，请更换后重试");
+      if (
+        results.length === 1 &&
+        results[0].name === req.body.name &&
+        results[0].alias === req.body.alias
+      )
+        return res.cc("分类名称与别名都被占用，请更换后重试");
+      if (results.length === 1 && results[0].name === req.body.name)
+        return res.cc("分类名称被占用，请更换分类名");
+      if (results.length === 1 && results[0].alias === req.body.alias)
+        return res.cc("分类别名被占用，请更换分类别名");
+
+      //更新文章分类
+      const sql = "update ev_article_cate set ? where id=?";
+      db.query(sql, [req.body, req.body.id], (err, results) => {
+        if (err) return res.cc(err);
+        if (results.affectedRows !== 1) return res.cc("更新文章分类失败！");
+        res.cc("更新文章分类成功", 0);
+      });
+    },
+  );
+};
+```
+
+创建`/schema/artcate.js`文章分类数据验证模块文件，其验证规则如下：
+
+```js
+//导入验证规则模块
+const joi = require("joi");
+
+//定义分类名称与分类别名的校验规则
+const name = joi.string().required();
+//别名要求非中文，只能是字母
+const alias = joi.string().alphanum().required();
+//定义分类id的校验规则
+const id = joi.number().integer().min(1).required();
+//校验规则对象-添加分类
+exports.add_cate_schema = {
+  body: {
+    name,
+    alias,
+  },
+};
+
+//校验规则对象-删除分类
+exports.delete_cate_schema = {
+  //注意校验数据是在params中
+  params: {
+    id,
+  },
+};
+
+//校验规则对象-根据id获取分类
+exports.get_cate_schema = {
+  params: {
+    id,
+  },
+};
+
+//校验规则对象-根据id更新分类
+exports.update_cate_schema = {
+  body: {
+    id,
+    name,
+    alias,
+  },
+};
+```
+
+### 7.9 文章管理
+
+数据库中文章数据表`ev_articles`创建，然后插入两条数据方便后面测试
+
+![image-20261213163820957](./assets/image-20261213163820957.png)
+
+开发文章的功能的基本流程跟之前的差不多，这里就不写详细步骤了，直接说明功能与对应的路由就行：
+
+1. **发布新文章**，路由是：`/my/article/add`,请求类型`POST`;
+2. **获取文章的列表数据**，
+3. **根据id删除文章数据**，
+4. **根据id获取文章x*详情**，
+5. **根据id更新文章信息**，
+
+创建文章路由文件，`/router/article.js`
+
+```js
+// 文章的路由模块
+const express = require('express')
+const router = express.Router()
+
+// 导入需要的处理函数模块
+const article_handler = require('../router_handler/article')
+
+// 导入 multer 和 path
+const multer = require('multer')
+const path = require('path')
+
+// 创建 multer 的实例
+const uploads = multer({ dest: path.join(__dirname, '../uploads') })
+// 导入验证数据的中间件
+const expressJoi = require('@escook/express-joi')
+// 导入需要的验证规则对象
+const { add_article_schema } = require('../schema/article')
+
+// 发布文章的路由
+router.post('/add', uploads.single('cover_img'), expressJoi(add_article_schema), article_handler.addArticle)
+
+module.exports = router
+```
+
+在`app.js`中导入并使用文章分类路由,并且使用`express.static()`中间件，将`uploads`目录中的图片托管为静态资源：
+
+```js
+// 导入并使用文章路由模块
+const articleRouter = require('./router/article')
+// 为文章的路由挂载统一的访问前缀 /my/article
+app.use('/my/article', articleRouter)
+//托管静态资源文件,配置在路由之前
+app.use('/uploads', express.static('./uploads'))
+```
+
+> 使用 `express.urlencoded()`中间件无法解析`multipart/form-data`格式的请求体数据,因此要使用`multer`解析表单数据。
+>
+> 使用`multer`来解析`multipart/form-data`格式的表单数据。https://www.npmjs.com/package/multer
+
+`multer`使用步骤：
+
+1. 安装指令：`npm i multer@1.4.2`；
+
+2. 在`/router_handler/article.js`模块中导入并配置 `multer`：
+
+   ```js
+   // 导入解析 formdata 格式表单数据的包
+   const multer = require('multer')
+   // 导入处理路径的核心模块
+   const path = require('path')
+   
+   // 创建multer的实例对象，通过dest属性指定文件的存放路径
+   const upload = multer({ dest: path.join(__dirname, '../uploads') })
+   ```
+
+3. 在路由中配置`upload.single`中间件，并在处理函数中，将`multer`解析出来的数据进行打印：
+
+   ```js
+   router.post("/add", upload.single("cover_img"), (req, res) => {
+     console.log(req.body); // 文本类型的数据
+     console.log("--------分割线----------");
+     console.log(req.file); // 文件类型的数据
+     res.send("ok");
+   });
+   ```
+
+创建 `/schema/article.js`验证规则模块，并初始化如下的代码结构：
+
+```js
+const joi = require("joi");
+
+// 分别定义 标题、分类Id、内容、发布状态的校验规则
+const title = joi.string().required();
+const cate_id = joi.number().integer().min(1).required();
+const content = joi.string().required().allow("");
+const state = joi.string().valid("已发布", "草稿").required();
+
+// 验证规则对象 - 发布文章
+exports.add_article_schema = {
+  body: {
+    title,
+    cate_id,
+    content,
+    state,
+  },
+};
+```
+
+编写路由处理函数模块文件，`/router_handler/article.js`
+
+```js
+// 文章的处理函数模块
+const path = require("path");
+const db = require("../db/index");
+
+// 发布文章的处理函数
+exports.addArticle = (req, res) => {
+  console.log(req.file);
+  if (!req.file || req.file.fieldname !== "cover_img")
+    return res.cc("文章封面是必选参数！");
+
+  // 证明数据都是合法的，可以进行后续业务逻辑的处理
+  // 处理文章的信息对象
+  const articleInfo = {
+    // 标题、内容、发布状态、所属分类的Id
+    ...req.body,
+    // 文章封面的存放路径
+    cover_img: path.join("/uploads", req.file.filename),
+    // 文章的发布时间
+    pub_date: new Date(),
+    // 文章作者的Id
+    author_id: req.user.id,
+  };
+
+  const sql = `insert into ev_articles set ?`;
+  db.query(sql, articleInfo, (err, results) => {
+    if (err) return res.cc(err);
+    if (results.affectedRows !== 1) return res.cc("发布新文章失败！");
+    res.cc("发布文章成功！", 0);
+  });
+};
+```
+
+其他内容也按照接口文档编写即可。
+
+
+## 八、项目上线
+
+简单的小项目完成后的上线流程如下：
+
+1. **代码本地上传**，一般使用git进行版本控制，注意为保证项目内容不大，需要在`.gitignore`中忽略`node_modules`文件夹以及上传图片的文件夹`upload`,配置好后就可以本地提交代码；
+
+2. **代码上传git远程仓库**，可以是**github(国外)**也可以是**gitee(国内)**,先创建远程仓库，然后复制地址使用`git push`提交即可;
+
+3. **购买云服务器**，所谓云服务器，就是去购买一台**网上的电脑**，可以去很多商家买，这里以**阿里云**为例：
+
+   1. 先注册登录阿里云账户,确保账户中有余额,然后才选择产品**云服务器ECS**进行购买；
+   2. 选择服务配置。可选择包年包月，也可以选择按量付费(用多少流量就花多少钱)，然后选择地域，选择电脑配置以及操作系统，一般服务器系统都选择linux,当然为了图形化方便也可选择windows系统；
+   3. 网络配置，可使用默认配置不修改；
+   4. **系统账户配置**，需要设置密码，这个密码很关键，后续远程登录时一般账户名是**administrator**,密码就是这里设置的密码；
+   5. 配置完成后就**创建实例**，等待服务启动就行，一般linux启动很快，windows系统启动慢一些；
+
+4. 连接云服务并配置服务启动需要的环境，连接windows服务直接使用**远程桌面连接**，这里要启动nodejs项目，就需要安装git、nodejs、数据库等内容；
+
+5. git克隆项目代码，并安装依赖启动服务，克隆的地址就是之前上传的远程仓库地址，安装依赖直接使用`npm i`就行,启动数据库服务，最后启动服务，如果启动服务要使用`nodemon`记得先全局安装一下；
+
+6. **访问云服务器服务**，使用购买的云服务的ip地址就可在其他电脑上直接访问，因为端口默认80可以省略不写；
+
+7. **购买域名以及域名解析**，依然以阿里云为例：
+
+   + 选择**域名注册**→**搜寻想要的域名**，一般选择`.com`结尾，这一步是看域名是否已经被注册，选择好后选择购买域名付款即可；
+   + 购买好后就等待域名审核成功，如果是国内域名，需要先对域名进行**ICP备案**,备案后才能审核通过；
+   + 审核通过后，就选择**域名解析**，所谓域名解析，就是将域名与要匹配的ip地址进行对应配置；选择**添加记录**——**记录类型选择IPV4**——**配置域名以www开头**——**记录值就是ip地址**——确认保存。
+   + 配置好后，我们就可以不用再使用ip地址(`12.34.56.78/服务名`)访问服务，而是使用域名(`www.test.com/服务名`)访问服务；
+
+8. **配置https证书**，现在我们的服务域名再浏览器中访问时会现在不安全地址，要想解决这个问题，就需要配置https证书。
+
+   > https说明：
+   >
+   > https是**http+SSL**(Secure Sockets Layer 安全套接层)的简写，https可以**加密http报文**,既可以加密请求报文，也可以加密响应报文，中间端进行截取得到的内容也是加密的，因此https可理解成**安全的http**。
+   >
+   > 工具官网：https://certbot.eff.org/
+   >
+   > 操作流程，需要在云服务器使用才有效果：
+   >
+   > 1. 下载工具 https://dl.eff.org/certbot-beta-installer-win_amd64.exe;
+   >
+   > 2. 安装工具，一直下一步就可；
+   >
+   > 3. 以管理员运行cmd执行命令：`certbot certonly --standalone`，这是80端口的服务，因为需要先停止其他80端口服务才能执行成功，成功然后**输入邮箱**——**配置两次Yes**——**输入域名**，该域名必须是**指向当前服务器ip地址的域名**才行。成功后既可以获得相关**证书文件**；
+   >
+   > 4. 新增启动https服务中的代码配置：可以与之前http同时配置，这样两种服务都可以使用。
+   >
+   >    ```js
+   >    const https = require('https');
+   >    https.createServer(
+   >    //配置证书地址,一般使用绝对路径，这里图简单使用了相对路径
+   >    {
+   >        key:fs.readFileSync('/etc/letsencrypt/path/privkey.pem'),
+   >        cert:fs.readFileSync('/etc/letsencrypt/path/cert.pem')
+   >        ca:fs.readFileSync('/etc/letsencrypt/path/to/chain.pem')
+   >    },
+   >    app
+   >    ).listen(443,()=>{console.log('https服务启动')}）; //注意端口是443
+   >    ```
+   >
+   > 5. 证书更新，证书有效期为3个月，可以通过下面的命令进行更新
+   >
+   >    ##一般更新(证书有效期小于一个月时才能有效) `certbot renew`
+   >
+   >    ##强制更新(任何时刻都可以) `certbot --force-renewal`
+
+额外知识，**本地域名的配置**，本质就是修改C盘中的`host`文件，比如配置一组映射`127.0.0.1 www.baidu.com`这样去访问`www.baidu.com`其实就是访问`127.0.0.1`这个ip地址。利用这个原理可以屏蔽广告，例如配置广告的地址为`127.0.0.1`，这样去访问地址就是404。
+
